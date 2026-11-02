@@ -12,14 +12,14 @@
     }
   },
   {
-    "id": "aibot-workana",
-    "title": "AIBOT · Radar Workana",
-    "description": "Daemon en Go que rastrea ofertas, filtra por criterios y notifica por Telegram y Discord. Base para propuestas asistidas con LLM.",
-    "url": "https://github.com/nestorPons/workana-bot",
-    "tecs": ["Go", "SQLite", "LLM", "Docker", "Telegram API"],
+    "id": "aibotia",
+    "title": "AIBOT",
+    "description": "Chatbot de IA para WhatsApp orientado a empresas: responde consultas, agenda citas y envía recordatorios, instalado en tu propia infraestructura.",
+    "url": "https://aibotia.com",
+    "tecs": ["Go", "WhatsApp API", "OpenAI", "PostgreSQL", "Docker"],
     "logo": {
-      "src": "",
-      "alt": "AIBOT",
+      "src": "/assets/images/aibotia.webp",
+      "alt": "Logo AIBOT",
       "class": ""
     }
   },
