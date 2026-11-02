@@ -1,5 +1,17 @@
 [
   {
+    "id": "klowna",
+    "title": "Klowna",
+    "description": "SaaS de agenda y gestión para clínicas y centros: reservas online, pacientes, servicios, facturación y caja, con web pública de captación.",
+    "url": "https://klowna.com",
+    "tecs": ["Go", "MariaDB", "Docker", "HTMX", "SaaS"],
+    "logo": {
+      "src": "/assets/images/klowna.svg",
+      "alt": "Logo Klowna",
+      "class": ""
+    }
+  },
+  {
     "id": "aibot-workana",
     "title": "AIBOT · Radar Workana",
     "description": "Daemon en Go que rastrea ofertas, filtra por criterios y notifica por Telegram y Discord. Base para propuestas asistidas con LLM.",
