@@ -107,9 +107,24 @@
         hx-trigger="load"
         hx-swap="innerHTML"
       >
-        <div class="loading-placeholder" data-i18n>
-          Cargando asistente...
+        <div class="container" aria-hidden="true">
+          <div class="sk-section-title">
+            <div class="skeleton sk-title"></div>
+            <div class="skeleton sk-subtitle"></div>
+          </div>
+          <div class="sk-chat">
+            <div class="sk-chat-log">
+              <div class="skeleton sk-bubble"></div>
+              <div class="skeleton sk-bubble sk-bubble-right"></div>
+              <div class="skeleton sk-bubble sk-bubble-short"></div>
+            </div>
+            <div class="sk-chat-form">
+              <div class="skeleton sk-input"></div>
+              <div class="skeleton sk-send"></div>
+            </div>
+          </div>
         </div>
+        <span class="sr-only" role="status" data-i18n>Cargando asistente…</span>
       </div>
     </section>
     <section id="projects">
@@ -122,9 +137,53 @@
           <div
             class="projects-grid"
             hx-get="/api/components/projects"
-            hx-trigger="intersect once"
+            hx-trigger="load"
             hx-swap="innerHTML"
-          ></div>
+          >
+            <div class="sk-card" aria-hidden="true">
+              <div class="sk-card-head">
+                <div class="skeleton sk-logo"></div>
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+              </div>
+              <div class="skeleton sk-line sk-w-100"></div>
+              <div class="skeleton sk-line sk-w-80"></div>
+              <div class="skeleton sk-line sk-w-40"></div>
+              <div class="sk-tags">
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+              </div>
+            </div>
+            <div class="sk-card" aria-hidden="true">
+              <div class="sk-card-head">
+                <div class="skeleton sk-logo"></div>
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+              </div>
+              <div class="skeleton sk-line sk-w-100"></div>
+              <div class="skeleton sk-line sk-w-80"></div>
+              <div class="skeleton sk-line sk-w-40"></div>
+              <div class="sk-tags">
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+              </div>
+            </div>
+            <div class="sk-card" aria-hidden="true">
+              <div class="sk-card-head">
+                <div class="skeleton sk-logo"></div>
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+              </div>
+              <div class="skeleton sk-line sk-w-100"></div>
+              <div class="skeleton sk-line sk-w-80"></div>
+              <div class="skeleton sk-line sk-w-40"></div>
+              <div class="sk-tags">
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+                <div class="skeleton sk-tag"></div>
+              </div>
+            </div>
+            <span class="sr-only" role="status" data-i18n>Cargando proyectos…</span>
+          </div>
         </div>
       </div>
     </section>
@@ -138,9 +197,32 @@
         <div
           class="skills-grid"
           hx-get="/api/components/skills"
-          hx-trigger="intersect once"
+          hx-trigger="load"
           hx-swap="innerHTML"
-        ></div>
+        >
+          <div class="sk-wheel-wrap" aria-hidden="true">
+            <div class="sk-wheel">
+              <div class="sk-core">
+                <div class="skeleton sk-line sk-line-lg sk-w-50"></div>
+                <div class="skeleton sk-line sk-w-70"></div>
+                <div class="skeleton sk-line sk-w-70"></div>
+                <div class="skeleton sk-line sk-w-70"></div>
+                <div class="skeleton sk-line sk-w-70"></div>
+              </div>
+            </div>
+            <div class="sk-wheel-controls">
+              <div class="sk-dots">
+                <div class="skeleton sk-dot"></div>
+                <div class="skeleton sk-dot"></div>
+                <div class="skeleton sk-dot"></div>
+                <div class="skeleton sk-dot"></div>
+                <div class="skeleton sk-dot"></div>
+              </div>
+              <div class="skeleton sk-toggle"></div>
+            </div>
+          </div>
+          <span class="sr-only" role="status" data-i18n>Cargando stack…</span>
+        </div>
       </div>
     </section>
     <section id="experience">
@@ -152,12 +234,64 @@
 
         <div
           hx-get="/api/components/experience"
-          hx-trigger="intersect once"
+          hx-trigger="load"
           hx-swap="innerHTML"
         >
-          <div class="loading-placeholder" data-i18n>
-            Cargando trayectoria...
+          <div class="sk-timeline" aria-hidden="true">
+            <div class="sk-timeline-item">
+              <div class="skeleton sk-timeline-node"></div>
+              <div class="sk-card">
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                <div class="skeleton sk-line sk-w-40"></div>
+                <div class="skeleton sk-line sk-w-100"></div>
+                <div class="skeleton sk-line sk-w-80"></div>
+                <div class="sk-tags">
+                  <div class="skeleton sk-tag"></div>
+                  <div class="skeleton sk-tag"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sk-timeline-item">
+              <div class="skeleton sk-timeline-node"></div>
+              <div class="sk-card">
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                <div class="skeleton sk-line sk-w-40"></div>
+                <div class="skeleton sk-line sk-w-100"></div>
+                <div class="skeleton sk-line sk-w-80"></div>
+                <div class="sk-tags">
+                  <div class="skeleton sk-tag"></div>
+                  <div class="skeleton sk-tag"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sk-timeline-item">
+              <div class="skeleton sk-timeline-node"></div>
+              <div class="sk-card">
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                <div class="skeleton sk-line sk-w-40"></div>
+                <div class="skeleton sk-line sk-w-100"></div>
+                <div class="skeleton sk-line sk-w-80"></div>
+                <div class="sk-tags">
+                  <div class="skeleton sk-tag"></div>
+                  <div class="skeleton sk-tag"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sk-timeline-item">
+              <div class="skeleton sk-timeline-node"></div>
+              <div class="sk-card">
+                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                <div class="skeleton sk-line sk-w-40"></div>
+                <div class="skeleton sk-line sk-w-100"></div>
+                <div class="skeleton sk-line sk-w-80"></div>
+                <div class="sk-tags">
+                  <div class="skeleton sk-tag"></div>
+                  <div class="skeleton sk-tag"></div>
+                </div>
+              </div>
+            </div>
           </div>
+          <span class="sr-only" role="status" data-i18n>Cargando trayectoria…</span>
         </div>
       </div>
     </section>
@@ -167,7 +301,31 @@
         hx-get="/api/components/contact"
         hx-trigger="load"
         hx-swap="innerHTML"
-      ></div>
+      >
+        <div class="container" aria-hidden="true">
+          <div class="sk-section-title">
+            <div class="skeleton sk-title"></div>
+            <div class="skeleton sk-subtitle"></div>
+          </div>
+          <div class="sk-form">
+            <div class="sk-field">
+              <div class="skeleton sk-label"></div>
+              <div class="skeleton sk-input"></div>
+            </div>
+            <div class="sk-field">
+              <div class="skeleton sk-label"></div>
+              <div class="skeleton sk-input"></div>
+            </div>
+            <div class="sk-field">
+              <div class="skeleton sk-label"></div>
+              <div class="skeleton sk-input sk-textarea"></div>
+            </div>
+            <div class="skeleton sk-check"></div>
+            <div class="skeleton sk-btn"></div>
+          </div>
+        </div>
+        <span class="sr-only" role="status" data-i18n>Cargando formulario…</span>
+      </div>
     </section>
 
     <footer>
