@@ -1,6 +1,6 @@
 {{range .}}
 <div class="card">
-    <a href="{{ .Url }}" target="_blank">
+    <a class="card-anchor" href="{{ if .Url }}{{ .Url }}{{ else }}{{ .Repo }}{{ end }}" target="_blank" rel="noopener">
         <div class="card-header">
             <div class="logo-badge card-logo">
                 {{if .Logo.Src}}
@@ -12,11 +12,14 @@
             <h3>{{ .Title }}</h3>
         </div>
         <p data-i18n>{{ .Description }}</p>
-        <span class="link">{{ .Url }}</span>
-        <div class="tecs">
-            {{range .Tecs}}<span class="tec">{{ . }}</span>{{end}}
-        </div>
     </a>
+    <div class="links">
+        {{if .Url}}<a class="link" href="{{ .Url }}" target="_blank" rel="noopener"><span data-i18n>Página</span></a>{{end}}
+        {{if .Repo}}<a class="link" href="{{ .Repo }}" target="_blank" rel="noopener"><span data-i18n>Repositorio</span></a>{{end}}
+    </div>
+    <div class="tecs">
+        {{range .Tecs}}<span class="tec">{{ . }}</span>{{end}}
+    </div>
 </div>
 {{end}}
 
@@ -133,6 +136,17 @@
     text-decoration: none;
     color: inherit;
 }
+.projects .card .card-anchor {
+    display: block;
+}
+.projects .card .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
 .projects .card .link {
     display: inline-flex;
     align-items: center;
@@ -141,7 +155,6 @@
     text-decoration: none;
     font-size: .8rem;
     font-weight: 500;
-    margin-bottom: 20px;
     opacity: .8;
     transition: opacity .2s, gap .2s;
     position: relative;

@@ -12,6 +12,7 @@ type Project struct {
 	Title       string   `json:"title"`
 	Description string   `json:"description"`
 	Url         string   `json:"url"`
+	Repo        string   `json:"repo"`
 	Logo        Logo     `json:"logo"`
 	Tecs        []string `json:"tecs"`
 }

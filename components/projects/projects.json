@@ -13,7 +13,7 @@
   },
   {
     "id": "aibotia",
-    "title": "AIBOT",
+    "title": "AIBOTIA",
     "description": "Chatbot de IA para WhatsApp orientado a empresas: responde consultas, agenda citas y envía recordatorios, instalado en tu propia infraestructura.",
     "url": "https://aibotia.com",
     "tecs": ["Go", "WhatsApp API", "OpenAI", "PostgreSQL", "Docker"],
@@ -75,7 +75,7 @@
     "id": "BusinessExtraTaxBundle",
     "title": "Plugin kimai",
     "description": "Plugin para kimai que permite añadir un impuesto extra a los productos.",
-    "url": "https://github.com/nestorPons/BusinessExtraTaxBundle",
+    "repo": "https://github.com/nestorPons/BusinessExtraTaxBundle",
     "tecs": ["Symfony", "php", "composer"],
     "logo": {
       "src": "https://www.kimai.org/images/kimai_logo_48.webp",
@@ -87,11 +87,37 @@
     "id": "TPVON",
     "title": "Tpv Online",
     "description": "Una aplicación para terminales de punto de venta de software libre.",
-    "url": "https://github.com/nestorPons/TPVON",
+    "repo": "https://github.com/nestorPons/TPVON",
     "tecs": ["php", "Docker", "MariaDB", "js vanilla"],
     "logo": {
       "src": "https://github.com/nestorPons/TPVON/raw/master/htdocs/tpv/img/logo.png",
       "alt": "Logo Tpv Online",
+      "class": ""
+    }
+  },
+  {
+    "id": "nnano",
+    "title": "nnano",
+    "description": "Editor de texto para terminal escrito en Rust: la sencillez de nano con la interfaz de un TUI moderno. Paleta de comandos, ratón, selección rectangular y gramáticas .nanorc.",
+    "url": "https://nestorpons.github.io/neo-nano/",
+    "repo": "https://github.com/nestorPons/neo-nano",
+    "tecs": ["Rust", "TUI", "Editor", "Open source"],
+    "logo": {
+      "src": "/assets/images/nnano.svg",
+      "alt": "Logo nnano",
+      "class": ""
+    }
+  },
+  {
+    "id": "photo-clean",
+    "title": "Photo Clean",
+    "description": "Sube un ZIP de fotos y devuelve solo las que contienen personas o animales: clasificación por visión artificial, pipeline en Go y descarga del ZIP filtrado.",
+    "url": "https://photo-clean.nestorpons.com",
+    "repo": "https://github.com/nestorPons/photo-clean",
+    "tecs": ["Go", "Docker", "HTMX", "Visión artificial"],
+    "logo": {
+      "src": "/assets/images/photo-clean.svg",
+      "alt": "Logo Photo Clean",
       "class": ""
     }
   }

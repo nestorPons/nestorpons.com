@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-27
+
+- **Proyectos** (`components/projects/*`):
+  - Añadidos `nnano` (web `https://nestorpons.github.io/neo-nano/`, repo `https://github.com/nestorPons/neo-nano`) y `Photo Clean` (web `https://photo-clean.nestorpons.com`, repo `https://github.com/nestorPons/photo-clean`).
+  - Nueva clave `repo` en el modelo; cada card muestra enlaces «Página» y/o «Repositorio».
+  - `Plugin kimai` y `Tpv Online` pasan de `url` a `repo` (solo tenían repositorio).
+  - Logos locales: `public_html/assets/images/nnano.svg` y `photo-clean.svg`.
+- **Verificación**: JSON válido, `go build ./...` OK, `/api/components/projects` 200 con los dos enlaces.
+
 ## 2026-11-02
 
 - **Proyectos** (`components/projects/projects.json`):
