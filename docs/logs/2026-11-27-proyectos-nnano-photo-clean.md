@@ -35,3 +35,18 @@
 - `public_html/assets/images/photo-clean.svg` (nuevo)
 - `docs/logs/2026-11-27-proyectos-nnano-photo-clean.md`
 - `docs/CHANGELOG.md`
+
+## Deploy
+
+- Commit `42f4157` en `main` + push a `origin`; el workflow `Deploy a producción` (rsync + `docker compose up -d --build`) terminó en `success` (run `45972416174`).
+- Verificado y reforzado a mano: rsync sin borrados (`--delete` dry-run limpio) a
+  `vps-hostinger:/root/projects/nestorgo.com/` + `docker compose up -d --build`.
+- Contenedor `nestorgo-landing` recreado (`nestorgocom-nestorgo-landing:latest`), `Up`.
+- Comprobado en `https://nestorpons.com`: `/` 200, `/api/components/projects` 200 con 10 cards,
+  enlaces «Página»/«Repositorio» de `nnano` y `photo-clean`, ambos logos 200.
+
+## Notas
+
+- `~/Proyectos/nestorpons.com/.vscode/sftp.json` apunta a `projects/nestorgo.com`, pero en el VPS ese
+  directorio es la landing antigua de `nestorpons.site` (`nestorpons-old-landing`). El proyecto Go de
+  `nestorpons.com` vive en `/root/projects/nestorgo.com`. Conviene corregir `remotePath` cuando se toque el SFTP.
