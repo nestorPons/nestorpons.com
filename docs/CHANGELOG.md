@@ -4,6 +4,8 @@
 
 - **Deck** (`public_html/assets/js/deck.js`): umbral de alto para activar el deck de `660px` a `560px`, para que funcione en ventanas de portátil (1366×768 sin pantalla completa → viewport ~625px). Log: `docs/logs/2026-12-17-umbral-deck.md`.
 
+- **Deploy** (`public_html/index.html`, `privacidad.html`, `condiciones.html`): assets (CSS, JS, traductor) con `?v=20261217` para saltar la caché de Cloudflare que servía versiones de noviembre. Log: `docs/logs/2026-12-17-deploy-produccion.md`.
+
 ## 2026-12-15
 
 - **Contacto** (`components/chat/prompt.md`): añadido LinkedIn a la información del asistente; el icono ya existía en el hero. También añadido al perfil/identidad de la base de conocimiento (`profile/identidad`, `profile/identidad-y-posicionamiento`, `profile/perfil-profesional-nestor-pons`). Log: `docs/logs/2026-12-15-linkedin-pagina-y-conocimiento.md`.
