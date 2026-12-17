@@ -110,6 +110,8 @@ jobs:
             --exclude='docker-compose.*.yml' \
             --exclude='.gitignore' \
             --exclude='.dockerignore' \
+            --include='/components/blog/posts/' \
+            --include='/components/blog/posts/***' \
             --exclude='*.md' \
             --exclude='server' \
             --exclude='*.log' \

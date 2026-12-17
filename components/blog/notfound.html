@@ -1,0 +1,14 @@
+{{define "notfound"}}
+{{template "documentTop" .}}
+    <main class="blog-main">
+      <div class="container">
+        <div class="blog-empty blog-empty-lg">
+          <p class="blog-kicker">404</p>
+          <h1>Entrada no encontrada</h1>
+          <p>La entrada que buscas no existe o se ha movido.</p>
+          <a class="blog-btn" href="/blog/">Volver al blog</a>
+        </div>
+      </div>
+    </main>
+{{template "documentBottom" .}}
+{{end}}

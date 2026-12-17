@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"nestorgo-landing/components"
+	"nestorgo-landing/components/blog"
 )
 
 func main() {
@@ -26,6 +27,8 @@ func main() {
 
 	fs := http.FileServer(http.Dir(dir))
 	http.Handle("/", fs)
+	http.HandleFunc("/blog", blog.Handler)
+	http.HandleFunc("/blog/", blog.Handler)
 
 	log.Printf("🚀 Server running on port %s, serving %s", port, dir)
 	if err := http.ListenAndServe(":"+port, nil); err != nil {

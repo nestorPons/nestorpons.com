@@ -2,8 +2,8 @@
 
 ## 2026-12-17
 
+- **Blog** (`components/blog/*`, `main.go`, `components/header/header.html`, `public_html/index.html`, `public_html/assets/css/styles.css`): nuevo blog en `/blog/` con entradas Markdown en `components/blog/posts/`, índice con filtro por categoría, páginas de entrada, RSS en `/blog/feed` y 404. Plantillas propias con el diseño del sitio; enlace «Blog» en el menú y pie de la home. Workflow de deploy actualizado para incluir `components/blog/posts/*.md`. Log: `docs/logs/2026-12-17-blog.md`.
 - **Deck** (`public_html/assets/js/deck.js`): umbral de alto para activar el deck de `660px` a `560px`, para que funcione en ventanas de portátil (1366×768 sin pantalla completa → viewport ~625px). Log: `docs/logs/2026-12-17-umbral-deck.md`.
-
 - **Deploy** (`public_html/index.html`, `privacidad.html`, `condiciones.html`): assets (CSS, JS, traductor) con `?v=20261217` para saltar la caché de Cloudflare que servía versiones de noviembre. Log: `docs/logs/2026-12-17-deploy-produccion.md`.
 
 ## 2026-12-15

@@ -1,0 +1,82 @@
+{{define "documentTop"}}<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.PageTitle}}</title>
+    <meta name="description" content="{{.PageDescription}}" />
+    <meta property="og:title" content="{{.PageTitle}}" />
+    <meta property="og:description" content="{{.PageDescription}}" />
+    <meta property="og:type" content="{{.OGType}}" />
+    <meta property="og:url" content="{{.Canonical}}" />
+    <meta property="og:image" content="https://nestorpons.com/assets/images/profile.webp" />
+    <link rel="canonical" href="{{.Canonical}}" />
+    <link rel="alternate" type="application/rss+xml" title="Blog · Néstor Pons" href="/blog/feed" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261217b" />
+  </head>
+  <body class="blog-page">
+    <header>
+      <div class="container">
+        <nav id="main-menu">
+          <a class="logo" href="/">Néstor<span>Pons</span>.com</a>
+          <div class="menu">
+            <a href="/#about">Perfil</a>
+            <a href="/#integracion">Integración</a>
+            <a href="/#projects">Proyectos</a>
+            <a href="/#experience">Experiencia</a>
+            <a href="/blog/" class="is-active">Blog</a>
+            <a href="/#contact">Contacto</a>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+{{end}}
+
+{{define "postCard"}}
+      <article class="post-card">
+        <div class="post-card-meta">
+          <span class="post-cat">{{.Category}}</span>
+          <time datetime="{{.DateISO}}">{{.DateDisplay}}</time>
+          <span>{{.ReadingTime}} min</span>
+        </div>
+        <h2><a href="/blog/{{.Slug}}/">{{.Title}}</a></h2>
+        <p>{{.Excerpt}}</p>
+        <span class="post-read">Leer entrada <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      </article>
+{{end}}
+
+{{define "documentBottom"}}
+    <footer class="page-footer">
+      <div class="container page-footer-inner">
+        <div class="page-footer-brand">
+          <p class="footer-kicker">Néstor Pons</p>
+          <p class="page-footer-note">Integración de IA en empresas · Apuntes, proyectos y aprendizaje.</p>
+        </div>
+        <nav class="page-footer-links" aria-label="Enlaces del pie">
+          <a href="/">Inicio</a>
+          <a href="/blog/">Blog</a>
+          <a href="/blog/feed">RSS</a>
+          <a href="/#projects">Proyectos</a>
+          <a href="/privacidad.html">Privacidad</a>
+          <a href="/condiciones.html">Condiciones</a>
+        </nav>
+        <p class="page-footer-copy">© 2026 Néstor Pons</p>
+      </div>
+    </footer>
+    <script src="/assets/js/main.js?v=20261217"></script>
+  </body>
+</html>
+{{end}}

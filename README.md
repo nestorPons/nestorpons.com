@@ -13,6 +13,7 @@ Landing + portfolio personal. Backend mínimo en Go que sirve estático y expone
   - `contact` — `GET` sirve `form.html`, `POST` exige checkbox privacidad + Turnstile y envía por SMTP; `form.html` registra la herramienta WebMCP `fill_contact_form` (imperative `document.modelContext.registerTool`) para que agentes rellenen nombre/email/mensaje y lleven el foco al formulario sin tocar privacidad ni Turnstile
   - `header` — `GET` sirve el header (logo + menú + selector idioma) y `GET /api/components/header/translator.js` sirve su JS de traducción; `main.js` usa delegación al inyectarse por HTMX
   - `chat` — `GET` sirve la UI; `POST /api/components/chat` responde JSON `{reply, response_id}`; `POST /api/components/chat/stream` reenvía SSE `data: {"delta"}` … `{"done", "response_id"}`. Proxy a OpenAI Responses API; el prompt vive en `components/chat/prompt.md` y se envía como `instructions` (los prompts guardados del dashboard ya no existen en la API). La key nunca sale al frontend
+  - `blog` — `GET /blog/` (índice con filtro `?categoria=`), `GET /blog/<slug>/` (entrada) y `GET /blog/feed` (RSS 2.0). Las entradas son Markdown en `components/blog/posts/*.md` con front matter (`title`, `date`, `category`, `tags`, `excerpt`, `draft`); el HTML se renderiza en Go sin dependencias externas
   - Diagnóstico: `GET /api/components/chat/status?message=hola&lang=es` muestra la config efectiva y el JSON exacto enviado a OpenAI (sin secretos)
 - `public_html/` — `index.html`, `privacidad.html` + `assets/` (`js/deck.js`, `js/main.js`, `js/tour.js`, `css/styles.css`, `images/`, `cv.pdf`)
 - Deck (`assets/js/deck.js`) — las secciones son pantallas que se funden al scrollear (`#deck-track` da la altura de scroll y `#deck-stage` queda fijo). Por debajo de `901px` de ancho o `560px` de alto vuelven a apilarse en flujo normal; sin JS también.
@@ -61,10 +62,32 @@ docker compose logs -f
 2. Registrar en `components/registry.go`: `"nombre": nombre.Handler`.
 3. Consumir desde HTML: `hx-get="/api/components/<nombre>"`.
 
+## Blog
+
+- URL: `/blog/` · entradas: `/blog/<slug>/` · RSS: `/blog/feed`.
+- Añadir una entrada: crear `components/blog/posts/<slug>.md` con front matter:
+
+```md
+---
+title: Título de la entrada
+date: 2026-12-17
+category: IA
+tags: IA, procesos, pymes
+excerpt: Resumen corto para el listado y la meta descripción.
+---
+
+Texto en Markdown: ## secciones, listas, **negrita**, `código`, citas y bloques ```.
+```
+
+- `draft: true` la oculta. El slug sale del nombre del archivo; la fecha ordena el listado.
+- Markdown soportado: títulos (`##`/`###`), párrafos, listas, citas, código, enlaces, imágenes, negrita, cursiva y separadores.
+- Plantillas en `components/blog/layout.html`, `index.html`, `post.html` y `notfound.html`.
+
 ## Deploy
 
 - Traefik: host `nestorpons.com`, entrypoints `web,websecure`, `certresolver=myresolver`.
-- Volúmenes: `./public_html:/var/www/html`.
+- Volúmenes: `./public_html:/var/www/html` y `./components:/app/components`.
+- El workflow de deploy excluye `*.md` salvo `components/blog/posts/` (las entradas del blog sí se suben).
 
 ## Seguridad
 

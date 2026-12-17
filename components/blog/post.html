@@ -1,0 +1,51 @@
+{{define "post"}}
+{{template "documentTop" .}}
+    <main class="blog-main">
+      <article class="container post-article">
+        <div class="post-header">
+          <nav class="breadcrumb" aria-label="Migas de pan">
+            <a href="/blog/">Blog</a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog/?categoria={{urlquery .Post.Category}}">{{.Post.Category}}</a>
+          </nav>
+          <h1 class="post-title">{{.Post.Title}}</h1>
+          <div class="post-meta">
+            <time datetime="{{.Post.DateISO}}">{{.Post.DateDisplay}}</time>
+            <span>{{.Post.ReadingTime}} min de lectura</span>
+          </div>
+          {{if .Post.Excerpt}}
+          <p class="post-lead">{{.Post.Excerpt}}</p>
+          {{end}}
+        </div>
+
+        <div class="post-body">{{.Post.Body}}</div>
+
+        {{if .Post.Tags}}
+        <div class="post-tags" aria-label="Etiquetas">
+          {{range .Post.Tags}}<span class="tag">#{{.}}</span>{{end}}
+        </div>
+        {{end}}
+
+        <nav class="post-nav" aria-label="Navegación del blog">
+          <a class="blog-btn blog-btn-ghost" href="/blog/">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Todas las entradas
+          </a>
+          <a class="post-subscribe" href="/blog/feed">
+            <i class="fa-solid fa-rss" aria-hidden="true"></i> Suscribirse por RSS
+          </a>
+        </nav>
+      </article>
+
+      {{if .More}}
+      <section class="container post-more">
+        <h2>Sigue leyendo</h2>
+        <div class="blog-grid">
+          {{range .More}}
+          {{template "postCard" .}}
+          {{end}}
+        </div>
+      </section>
+      {{end}}
+    </main>
+{{template "documentBottom" .}}
+{{end}}

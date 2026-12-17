@@ -1,0 +1,42 @@
+{{define "index"}}
+{{template "documentTop" .}}
+    <main class="blog-main">
+      <div class="container">
+        <section class="blog-hero">
+          <p class="blog-kicker">Blog</p>
+          <h1>Notas sobre IA aplicada, proyectos y lo que voy aprendiendo</h1>
+          <p class="blog-lead">
+            Aquí documento el progreso de mi trabajo con integración de IA en
+            empresas, los proyectos que voy sacando adelante y las decisiones
+            técnicas del día a día.
+          </p>
+          <p class="blog-count">
+            {{.Total}} {{if eq .Total 1}}entrada{{else}}entradas{{end}}{{if .ActiveCategory}} en {{.ActiveCategory}}{{end}}
+          </p>
+        </section>
+
+        {{if .Categories}}
+        <nav class="blog-filters" aria-label="Categorías">
+          <a href="/blog/" class="blog-chip{{if not .ActiveCategory}} is-active{{end}}">Todas</a>
+          {{range .Categories}}
+          <a href="/blog/?categoria={{urlquery .}}" class="blog-chip{{if eq . $.ActiveCategory}} is-active{{end}}">{{.}}</a>
+          {{end}}
+        </nav>
+        {{end}}
+
+        {{if .Posts}}
+        <div class="blog-grid">
+          {{range .Posts}}
+          {{template "postCard" .}}
+          {{end}}
+        </div>
+        {{else}}
+        <div class="blog-empty">
+          <p>No hay entradas todavía{{if .ActiveCategory}} en esta categoría{{end}}.</p>
+          {{if .ActiveCategory}}<a class="blog-btn" href="/blog/">Ver todas las entradas</a>{{end}}
+        </div>
+        {{end}}
+      </div>
+    </main>
+{{template "documentBottom" .}}
+{{end}}
