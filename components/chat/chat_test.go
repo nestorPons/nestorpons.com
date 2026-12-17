@@ -20,41 +20,41 @@ func TestNormalizeLang(t *testing.T) {
 	}
 }
 
-func TestBuildPromptVars(t *testing.T) {
-	t.Setenv("OPENAI_LANG_VAR", "idioma")
-
-	vars := buildPromptVars(nil, "en")
-	if vars["idioma"] != "inglés" {
-		t.Errorf("vars = %v, want idioma=inglés", vars)
+func TestBuildInstructions(t *testing.T) {
+	instr := buildInstructions("en")
+	if !strings.Contains(instr, "inglés") {
+		t.Errorf("buildInstructions(en) debe indicar inglés: %q", instr)
 	}
-
-	// La base fija se conserva y el idioma de la petición tiene prioridad.
-	vars = buildPromptVars(map[string]any{"idioma": "francés", "tono": "formal"}, "es")
-	if vars["idioma"] != "español" || vars["tono"] != "formal" {
-		t.Errorf("vars = %v, want idioma=español tono=formal", vars)
+	if !strings.Contains(instr, "Néstor Pons") {
+		t.Errorf("buildInstructions debe incluir el prompt de prompt.md")
 	}
-
-	// Sin variable de idioma ni base -> nil (no se envía "variables").
-	t.Setenv("OPENAI_LANG_VAR", "")
-	if vars := buildPromptVars(nil, "es"); vars != nil {
-		t.Errorf("vars = %v, want nil", vars)
+	if !strings.Contains(instr, "prepare_contact_draft") {
+		t.Errorf("buildInstructions debe explicar la herramienta de contacto")
+	}
+	if !strings.Contains(instr, currentDateTime()) {
+		t.Errorf("buildInstructions debe incluir la fecha actual")
+	}
+	if got := buildInstructions("fr"); !strings.Contains(got, "español") {
+		t.Errorf("idioma desconocido debe caer en español: %q", got)
 	}
 }
 
-func TestPromptVersionOmitted(t *testing.T) {
-	t.Setenv("OPENAI_PROMPT_ID", "pmpt_test")
-	t.Setenv("OPENAI_PROMPT_VERSION", "")
-	t.Setenv("OPENAI_LANG_VAR", "")
-
-	req := newResponsesRequest("hola", "", "es", false)
-	if _, ok := req.Prompt["version"]; ok {
-		t.Errorf("prompt = %v, version debe omitirse para usar la default del dashboard", req.Prompt)
+func TestNewResponsesRequest(t *testing.T) {
+	t.Setenv("OPENAI_MODEL", "")
+	req := newResponsesRequest("hola", "resp_123", "es", true)
+	if req.Model != "gpt-5.4-mini" {
+		t.Errorf("model = %q, want gpt-5.4-mini por defecto", req.Model)
+	}
+	if req.PrevID != "resp_123" || !req.Stream {
+		t.Errorf("prevID/stream mal propagados: %+v", req)
+	}
+	if req.Instructions == "" {
+		t.Error("instructions no puede ir vacío")
 	}
 
-	t.Setenv("OPENAI_PROMPT_VERSION", "2")
-	req = newResponsesRequest("hola", "", "es", false)
-	if req.Prompt["version"] != "2" {
-		t.Errorf("prompt = %v, want version=2", req.Prompt)
+	t.Setenv("OPENAI_MODEL", "gpt-5.1")
+	if req := newResponsesRequest("hola", "", "es", false); req.Model != "gpt-5.1" {
+		t.Errorf("model = %q, want gpt-5.1 desde OPENAI_MODEL", req.Model)
 	}
 }
 
@@ -73,8 +73,9 @@ func TestContactDraftToolIsStrictAndDoesNotSubmit(t *testing.T) {
 	if !strings.Contains(tool.Description, "No envía el formulario") || !strings.Contains(tool.Description, "no marca la casilla") || !strings.Contains(tool.Description, "no completa Turnstile") {
 		t.Fatalf("tool description must explicitly forbid submission and consent actions: %q", tool.Description)
 	}
-	if !strings.Contains(req.Instructions, "pregunta solo por los datos que falten") || !strings.Contains(req.Instructions, "nunca afirmes que el mensaje se envió") {
-		t.Fatalf("instructions do not define the safe contact flow: %q", req.Instructions)
+	instr := strings.Join(strings.Fields(req.Instructions), " ")
+	if !strings.Contains(instr, "pregunta solo por lo que falte") || !strings.Contains(instr, "nunca afirmes que el mensaje se ha enviado") {
+		t.Fatalf("instructions do not define the safe contact flow: %q", instr)
 	}
 }
 
@@ -162,7 +163,7 @@ func TestReadStreamResponseCollectsFunctionCall(t *testing.T) {
 	}
 }
 
-func TestToolOutputRequestContinuesWithoutPromptOrTools(t *testing.T) {
+func TestToolOutputRequestContinuesWithoutInstructionsOrTools(t *testing.T) {
 	request := newToolOutputRequest("resp_tool", "call_contact", `{"ok":true}`, "gpt-4o-mini", false)
 	if request.PrevID != "resp_tool" || len(request.Input) != 1 {
 		t.Fatalf("request = %+v", request)
@@ -170,11 +171,8 @@ func TestToolOutputRequestContinuesWithoutPromptOrTools(t *testing.T) {
 	if request.Model != "gpt-4o-mini" {
 		t.Fatalf("request model = %q, want gpt-4o-mini", request.Model)
 	}
-	if request.Prompt != nil || len(request.Tools) != 0 {
-		t.Fatalf("continuation should use previous response context without redeclaring prompt/tools: %+v", request)
-	}
-	if !strings.Contains(request.Instructions, "nunca afirmes que el mensaje se envió") {
-		t.Fatalf("continuation instructions = %q", request.Instructions)
+	if request.Instructions != "" || len(request.Tools) != 0 {
+		t.Fatalf("continuation should use previous response context without redeclaring instructions/tools: %+v", request)
 	}
 	encoded, err := json.Marshal(request)
 	if err != nil {

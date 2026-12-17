@@ -1,39 +1,41 @@
 [
   {
+    "group": "IA en procesos",
+    "items": [
+      { "name": "Extracción de documentos", "icon": "fa-solid fa-file-invoice", "use": "Facturas y nóminas a datos validados" },
+      { "name": "Asistentes con datos propios", "icon": "fa-solid fa-comments", "use": "RAG sobre documentos y fichas" },
+      { "name": "Agentes y automatización", "icon": "fa-solid fa-robot", "use": "Orquestación con revisión humana" },
+      { "name": "Integración con el negocio", "icon": "fa-solid fa-plug", "use": "ERP, correo, WhatsApp y almacén" },
+      { "name": "Evaluación y operación", "icon": "fa-solid fa-chart-line", "use": "Precisión por campo y coste" }
+    ]
+  },
+  {
     "group": "Lenguajes",
     "items": [
-      { "name": "Go", "icon": "fa-brands fa-golang", "use": "Servidores y apps de escritorio pequeñas" },
-      { "name": "PHP · Laravel / Symfony", "icon": "fa-brands fa-php", "use": "Legacy y dashboards de desarrollo rápido" },
-      { "name": "Python", "icon": "fa-brands fa-python", "use": "Propósito general, scripts y automatización" },
+      { "name": "Go", "icon": "fa-brands fa-golang", "use": "Servidores y herramientas" },
+      { "name": "PHP · Laravel / Symfony", "icon": "fa-brands fa-php", "use": "Legacy y dashboards" },
+      { "name": "Python", "icon": "fa-brands fa-python", "use": "Datos y automatización" },
       { "name": "JavaScript", "icon": "fa-brands fa-js", "use": "Frontend web" },
       { "name": "HTML5 + CSS3", "icon": "fa-brands fa-html5", "use": "Maquetación e interfaces" }
     ]
   },
   {
-    "group": "IA aplicada",
-    "items": [
-      { "name": "Chat con IA en esta web", "icon": "fa-solid fa-comments", "use": "Responses API con prompt versionado" },
-      { "name": "AIBOT · Radar Workana", "icon": "fa-solid fa-robot", "use": "Daemon que filtra ofertas y notifica" },
-      { "name": "Automatización e integración", "icon": "fa-solid fa-plug", "use": "APIs y sistemas conectados para empresas" }
-    ]
-  },
-  {
     "group": "Infraestructura",
     "items": [
-      { "name": "Linux / Servidores", "icon": "fa-brands fa-linux", "use": "Administración y despliegue en producción" },
-      { "name": "Docker", "icon": "fa-brands fa-docker", "use": "Entornos reproducibles por contenedores" },
-      { "name": "Nginx / Apache", "icon": "fa-solid fa-server", "use": "Servidores web en producción" },
-      { "name": "MySQL / MongoDB", "icon": "fa-solid fa-database", "use": "Relacional y documental según el caso" },
-      { "name": "Git · GitHub Actions", "icon": "fa-brands fa-git-alt", "use": "Versiones y despliegue automatizado" },
-      { "name": "WordPress / PrestaShop", "icon": "fa-brands fa-wordpress", "use": "Webs y ecommerce cuando el proyecto lo pide" }
+      { "name": "Linux / Servidores", "icon": "fa-brands fa-linux", "use": "Administración y despliegue" },
+      { "name": "Docker", "icon": "fa-brands fa-docker", "use": "Contenedores reproducibles" },
+      { "name": "Nginx / Apache", "icon": "fa-solid fa-server", "use": "Servidores en producción" },
+      { "name": "MySQL / PostgreSQL", "icon": "fa-solid fa-database", "use": "Relacional y documental" },
+      { "name": "WordPress / PrestaShop", "icon": "fa-brands fa-wordpress", "use": "Webs y ecommerce" }
     ]
   },
   {
     "group": "Forma de trabajar",
     "items": [
-      { "name": "Iterativo e incremental", "icon": "fa-solid fa-arrows-spin", "use": "Especificación → implementación → prueba → refactor" },
-      { "name": "API-first", "icon": "fa-solid fa-network-wired", "use": "Integro sistemas y expongo servicios por API REST" },
-      { "name": "Spec-Driven Development", "icon": "fa-solid fa-list-check", "use": "Lo conozco, aún no lo uso en producción", "badge": "En exploración" }
+      { "name": "Diagnóstico antes de código", "icon": "fa-solid fa-magnifying-glass-chart", "use": "Mido antes de tocar nada" },
+      { "name": "Un flujo, una métrica", "icon": "fa-solid fa-ruler", "use": "Antes y después, igual" },
+      { "name": "Revisión humana", "icon": "fa-solid fa-user-check", "use": "Lo dudoso va a cola" },
+      { "name": "API-first", "icon": "fa-solid fa-network-wired", "use": "Integro por API REST" }
     ]
   }
 ]

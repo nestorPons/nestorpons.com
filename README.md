@@ -3,7 +3,7 @@
 Landing + portfolio personal. Backend mínimo en Go que sirve estático y expone componentes HTML vía htmx.
 
 - URL: https://nestorpons.com
-- Stack: Go 1.22 · htmx · Tailwind CSS · Docker + Traefik
+- Stack: Go 1.22 · htmx · CSS propio · Docker + Traefik
 
 ## Estructura
 
@@ -12,9 +12,10 @@ Landing + portfolio personal. Backend mínimo en Go que sirve estático y expone
   - `skills` / `projects` / `experience` — leen `*.json`, renderizan `*.html`
   - `contact` — `GET` sirve `form.html`, `POST` exige checkbox privacidad + Turnstile y envía por SMTP; `form.html` registra la herramienta WebMCP `fill_contact_form` (imperative `document.modelContext.registerTool`) para que agentes rellenen nombre/email/mensaje y lleven el foco al formulario sin tocar privacidad ni Turnstile
   - `header` — `GET` sirve el header (logo + menú + selector idioma) y `GET /api/components/header/translator.js` sirve su JS de traducción; `main.js` usa delegación al inyectarse por HTMX
-  - `chat` — `GET` sirve la UI; `POST /api/components/chat` responde JSON `{reply, response_id}`; `POST /api/components/chat/stream` reenvía SSE `data: {"delta"}` … `{"done", "response_id"}`. Proxy a OpenAI Responses API con el prompt almacenado (`OPENAI_PROMPT_ID`); la key nunca sale al frontend
+  - `chat` — `GET` sirve la UI; `POST /api/components/chat` responde JSON `{reply, response_id}`; `POST /api/components/chat/stream` reenvía SSE `data: {"delta"}` … `{"done", "response_id"}`. Proxy a OpenAI Responses API; el prompt vive en `components/chat/prompt.md` y se envía como `instructions` (los prompts guardados del dashboard ya no existen en la API). La key nunca sale al frontend
   - Diagnóstico: `GET /api/components/chat/status?message=hola&lang=es` muestra la config efectiva y el JSON exacto enviado a OpenAI (sin secretos)
-- `public_html/` — `index.html`, `privacidad.html` + `assets/` (`main.js`, `styles.css`, `images/`, `cv.pdf`)
+- `public_html/` — `index.html`, `privacidad.html` + `assets/` (`js/deck.js`, `js/main.js`, `js/tour.js`, `css/styles.css`, `images/`, `cv.pdf`)
+- Deck (`assets/js/deck.js`) — las secciones son pantallas que se funden al scrollear (`#deck-track` da la altura de scroll y `#deck-stage` queda fijo). Por debajo de `901px` de ancho o `560px` de alto vuelven a apilarse en flujo normal; sin JS también.
 - `Dockerfile` — multi-stage `golang:1.22-alpine` → `alpine:3.19`
 - `docker-compose.yml` — servicio + labels Traefik
 
@@ -52,10 +53,7 @@ docker compose logs -f
 | `TURNSTILE_SECRET` | verificación anti-spam contacto | — |
 | `RECAPTCHA_SKIP=true` | bypassea Turnstile (solo dev) | — |
 | `OPENAI_API_KEY` | proxy del chat (Responses API) | — (chat desactivado sin ella) |
-| `OPENAI_PROMPT_ID` | prompt almacenado del chat | `pmpt_6aa9…2acc7` |
-| `OPENAI_PROMPT_VERSION` | versión fija del prompt; vacío = versión default del dashboard | — |
-| `OPENAI_PROMPT_VARIABLES` | JSON con variables `{{...}}` de la plantilla (solo si las usa) | — |
-| `OPENAI_LANG_VAR` | nombre de la variable que recibe el idioma del visitante (`es`/`en` del selector web); vacío = no inyectar | `idioma` |
+| `OPENAI_MODEL` | modelo del asistente | `gpt-5.4-mini` |
 
 ## Añadir componente
 

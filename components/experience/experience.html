@@ -1,253 +1,198 @@
 <div class="timeline-container">
-    <div class="timeline-line"></div>
-    
-    {{range .}}
-    <div class="timeline-item-wrapper">
-        
-        <div class="timeline-node-center">
-            <div class="timeline-icon">
+    <div class="tl-list">
+        {{range .}}{{if ne .Type "course"}}
+        <article class="tl-item">
+            <span class="tl-node" aria-hidden="true">
                 {{if eq .Type "job"}}<i class="fa fa-briefcase"></i>{{end}}
-                {{if eq .Type "course"}}<i class="fa fa-graduation-cap"></i>{{end}}
                 {{if eq .Type "education"}}<i class="fa fa-award"></i>{{end}}
                 {{if eq .Type "specialization"}}<i class="fa fa-brain"></i>{{end}}
                 {{if eq .Type "conference"}}<i class="fa fa-users"></i>{{end}}
                 {{if eq .Type "project"}}<i class="fa fa-code"></i>{{end}}
+            </span>
+
+            <span class="tl-period" data-i18n>{{.Period}}</span>
+
+            <div class="tl-body">
+                <h3 data-i18n>{{.Role}}</h3>
+                {{if .Company}}<h4 data-i18n>{{.Company}}</h4>{{end}}
+                <p data-i18n>{{.Description}}</p>
+                {{if .Tags}}
+                <ul class="tl-tags">
+                    {{range .Tags}}<li>{{.}}</li>{{end}}
+                </ul>
+                {{end}}
             </div>
-        </div>
-        
-        <span class="timeline-period" aria-label="{{.Period}}" data-i18n>{{.Period}}</span>
-        
-        <div class="timeline-card">
-            <h3 aria-label="{{.Role}}" data-i18n>{{.Role}}</h3>
-            <h4 aria-label="{{.Company}}" data-i18n>{{.Company}}</h4>
-            <p aria-label="{{.Description}}" data-i18n>{{.Description}}</p>
-            {{if .Tags}}
-            <div class="timeline-tags">
-                {{range .Tags}}<span>{{.}}</span>{{end}}
-            </div>
-            {{end}}
-        </div>
+        </article>
+        {{end}}{{end}}
     </div>
-    {{end}}
+
+    <div class="tl-extra">
+        <h3 class="tl-extra-title" data-i18n>Formación complementaria</h3>
+        <ul class="tl-courses">
+            {{range .}}{{if eq .Type "course"}}
+            <li>
+                <span class="tl-course-role" data-i18n>{{.Role}}</span>
+                <span class="tl-course-meta">{{.Company}}{{if .Company}}{{if .Period}} · {{end}}{{end}}{{.Period}}</span>
+            </li>
+            {{end}}{{end}}
+        </ul>
+    </div>
 </div>
 
 <style>
 .timeline-container {
     position: relative;
-    max-width: 1000px;
-    margin: 40px auto 0 auto;
-    padding: 20px 0;
+    max-width: 980px;
+    margin: 0 auto;
 }
 
-.timeline-line {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), var(--accent), rgba(255, 255, 255, 0.05));
-    transform: translateX(-50%);
-    z-index: 1;
-}
-
-.timeline-item-wrapper {
+.tl-list {
     position: relative;
-    width: 100%;
-    margin-bottom: 60px;
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
+    margin-left: 10px;
+    border-left: 1px solid var(--border);
 }
 
-/* ── CONFIGURACIÓN CUANDO LA TARJETA VA A LA IZQUIERDA ── */
-.timeline-item-wrapper.left-item {
-    flex-direction: row; 
+.tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    column-gap: 22px;
+    padding: 14px 0 14px 28px;
 }
 
-.left-item .timeline-card {
-    width: 44%;
-    margin-right: auto;
-    text-align: right;
+.tl-item + .tl-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.left-item .timeline-period {
-    left: calc(50% + 35px);
-    text-align: left;
-}
-
-.left-item .timeline-tags {
-    justify-content: flex-end;
-}
-
-/* ── CONFIGURACIÓN CUANDO LA TARJETA VA A LA DERECHA ── */
-.timeline-item-wrapper.right-item {
-    flex-direction: row-reverse; 
-}
-
-.right-item .timeline-card {
-    width: 44%;
-    margin-left: auto;
-    text-align: left;
-}
-
-.right-item .timeline-period {
-    right: calc(50% + 35px);
-    text-align: right;
-}
-
-.right-item .timeline-tags {
-    justify-content: flex-start;
-}
-
-/* ── CONTENEDOR CENTRAL FIJO (EL ESCUDO SIMÉTRICO) ── */
-.timeline-node-center {
+.tl-node {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* DISEÑO MINIMALISTA Y ELEGANTE DEL ICONO */
-.timeline-icon {
-    width: 42px;
-    height: 42px;
-    display: flex;
+    left: -10px;
+    top: 18px;
+    width: 19px;
+    height: 19px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #081320; /* Color exacto de tu fondo --bg */
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-    box-shadow: 0 0 0 4px #081320;
-}
-
-.timeline-icon i {
-    font-size: 16px;
+    background: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: var(--muted);
-    transition: all 0.4s ease;
+    font-size: 0.5rem;
+    transition: border-color 0.4s ease, color 0.4s ease;
 }
 
-/* Efecto al iluminarse la sección (Cuando se entra en el viewport) */
-.timeline-item-wrapper.reveal-visible .timeline-icon {
+.tl-item:hover .tl-node {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px #081320, 0 0 12px rgba(59, 227, 139, 0.25);
-}
-
-.timeline-item-wrapper.reveal-visible .timeline-icon i {
     color: var(--accent);
-    text-shadow: 0 0 6px rgba(59, 227, 139, 0.4);
 }
 
-/* ── DISEÑO DE LA TARJETA Y FECHA ── */
-.timeline-card {
-    background: rgba(16, 37, 61, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 16px;
-    padding: 24px;
-    box-sizing: border-box;
-    
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: transform, opacity;
+.tl-period {
+    font-family: var(--font-family-heading);
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    padding-top: 1px;
 }
 
-.timeline-period {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-family: var(--font-family-heading); /* Usa "Antonio" */
-    font-size: 2rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.15); /* Tono apagado futurista de fondo */
-    letter-spacing: 1px;
-    white-space: nowrap;
-    user-select: none;
-
-    opacity: 0;
-    transition: opacity 0.8s ease-out, color 0.8s ease-out;
+.tl-body h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.2;
 }
 
-/* Sincronización visual */
-.timeline-card.reveal-visible {
-    opacity: 1;
-    transform: translateY(0);
+.tl-body h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 3px;
 }
 
-.timeline-item-wrapper.reveal-visible .timeline-period {
-    opacity: 1;
-    color: rgba(255, 255, 255, 0.35); /* Se ilumina levemente sin competir con el texto */
+.tl-body p {
+    margin-top: 7px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--muted);
 }
 
-.timeline-card h3 { font-size: 1.15rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
-.timeline-card h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 12px; }
-.timeline-card p { font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.75); }
-.timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.timeline-tags span { font-size: 0.7rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 4px; color: rgba(255, 255, 255, 0.5); }
+.tl-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+    padding: 0;
+}
 
-/* ── RESPONSIVE PARA DISPOSITIVOS MÓVILES ── */
-@media (max-width: 768px) {
-    .timeline-line { left: 20px; transform: none; }
-    .timeline-item-wrapper { flex-direction: column !important; align-items: flex-start; padding-left: 55px; margin-bottom: 40px; }
-    
-    .timeline-node-center { left: 20px; top: 22px; transform: translateX(-50%); }
-    .timeline-icon { width: 34px; height: 34px; }
-    .timeline-icon i { font-size: 13px; }
+.tl-tags li {
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+}
 
-    .timeline-card { width: 100% !important; text-align: left !important; padding: 20px; }
-    .timeline-tags { justify-content: flex-start !important; }
-    
-    .timeline-period {
-        position: static;
-        transform: none;
-        margin-bottom: 8px;
-        opacity: 1 !important;
-        color: var(--accent) !important;
-        font-size: 1.3rem;
+.tl-extra {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.tl-extra-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.tl-courses {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px 22px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.tl-courses li {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tl-course-role {
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+.tl-course-meta {
+    font-size: 0.7rem;
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+    .tl-item {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+        padding-left: 22px;
+    }
+
+    .tl-period {
+        font-size: 0.95rem;
+    }
+
+    .tl-courses {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .tl-courses {
+        grid-template-columns: 1fr;
     }
 }
 </style>
-
-<script>
-(function () {
-    const items = document.querySelectorAll('.timeline-item-wrapper');
-    items.forEach((item, index) => {
-        if (index % 2 === 0) {
-            item.classList.add('left-item');
-        } else {
-            item.classList.add('right-item');
-        }
-    });
-
-    setTimeout(() => {
-        const wrappers = document.querySelectorAll('.timeline-item-wrapper');
-        
-        if (!window.IntersectionObserver) {
-            wrappers.forEach(w => {
-                w.classList.add('reveal-visible');
-                w.querySelector('.timeline-card')?.classList.add('reveal-visible');
-            });
-            return;
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal-visible');
-                    entry.target.querySelector('.timeline-card')?.classList.add('reveal-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { 
-            rootMargin: '0px 0px -60px 0px', 
-            threshold: 0.05 
-        });
-
-        wrappers.forEach(w => observer.observe(w));
-    }, 60);
-})();
-</script>

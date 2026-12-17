@@ -12,6 +12,8 @@
 
   --font-family: "Google Sans Flex", sans-serif;
   --font-family-heading: "Antonio", sans-serif;
+
+  --header-h: 80px;
 }
 
 * {
@@ -22,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -115,19 +117,41 @@ nav.scrolled .logo {
 
 .menu {
   display: flex;
-  gap: 30px;
+  gap: 22px;
   justify-content: center;
   align-items: center;
 }
 
 .menu a {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
-  transition: 0.3s;
+  transition: color 0.3s;
+  font-size: 0.92rem;
 }
 
-.menu a:hover {
+/* Subrayado que se dibuja: hover y sección activa */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s ease;
+}
+
+.menu a:hover,
+.menu a.is-active {
   color: var(--accent);
+}
+
+.menu a:hover::after,
+.menu a.is-active::after {
+  transform: scaleX(1);
 }
 
 .hero {
@@ -182,6 +206,26 @@ nav.scrolled .logo {
   font-weight: 700;
   margin-top: 35px;
   line-height: 1;
+  animation: hero-name-enter 950ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes hero-name-enter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    animation: none;
+    clip-path: none;
+    transform: none;
+  }
 }
 
 .hero h2 {
@@ -696,26 +740,6 @@ section.diagonal-section {
   border-radius: 30px;
   background: linear-gradient(90deg, var(--accent), #7dffbf);
   box-shadow: 0 0 15px rgba(59, 227, 139, 0.4);
-}
-
-.timeline {
-  max-width: 900px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.timeline-item {
-  background: rgba(16, 37, 61, 0.55);
-  border-left: 4px solid var(--accent);
-  padding: 25px;
-  border-radius: 15px;
-}
-
-.timeline-item p {
-  color: var(--muted);
-  margin-top: 10px;
 }
 
 .cv {
@@ -1531,7 +1555,8 @@ footer .footer-legal a {
   color: var(--accent);
   font-weight: 600;
   background: rgba(59, 227, 139, 0.1);
-  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(59, 227, 139, 0.35);
 }
 
 .footer-ampersand {
@@ -1560,4 +1585,577 @@ footer .footer-legal a {
   .lang-switch.open .lang-dropdown {
     transform: translateX(-50%) translateY(0);
   }
+}
+
+/* ==========================================================================
+   Integración de IA · rejilla de procesos y método
+   ========================================================================== */
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 760px;
+  margin: 24px auto 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-facts > div {
+  flex: 1 1 160px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.hero-facts > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.hero-facts dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-facts dd {
+  margin-top: 3px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.offer-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 20px;
+  background: rgba(16, 37, 61, 0.42);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.offer-card:hover {
+  border-color: rgba(59, 227, 139, 0.35);
+  transform: translateY(-2px);
+}
+
+.offer-card.span-7 {
+  grid-column: span 7;
+}
+
+.offer-card.span-5 {
+  grid-column: span 5;
+}
+
+.offer-card.span-4 {
+  grid-column: span 4;
+}
+
+.offer-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 227, 139, 0.08);
+  border: 1px solid rgba(59, 227, 139, 0.25);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.offer-card h3 {
+  font-size: 1.06rem;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.offer-card p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.offer-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding: 0;
+}
+
+.offer-tags li {
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.method {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.method li {
+  padding-right: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  align-content: start;
+}
+
+.method li + li {
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+}
+
+.method-step {
+  font-family: var(--font-family-heading);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.method h3 {
+  grid-column: 2;
+  font-size: 0.98rem;
+  margin: 0 0 4px;
+}
+
+.method p {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.method-time {
+  grid-column: 1 / -1;
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.offer-note {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.offer-note::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin-right: 10px;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+  .offer-card,
+  .offer-card.span-7,
+  .offer-card.span-5,
+  .offer-card.span-4 {
+    grid-column: span 12;
+  }
+
+  .method {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .method li + li {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .method {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .method li + li {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-facts > div {
+    flex: 1 1 100%;
+  }
+
+  .hero-facts > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-facts {
+    margin-bottom: 28px;
+  }
+}
+
+/* ==========================================================================
+   DECK · secciones a pantalla completa con fundido (sin desplazamiento)
+   ========================================================================== */
+
+.deck-track {
+  height: 0;
+}
+
+/* Footer: última sección del deck (colofón) */
+.site-footer .footer-panel {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.site-footer .footer-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.site-footer .footer-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  margin: 10px 0 12px;
+}
+
+.site-footer .footer-lead {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.site-footer .footer-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.site-footer .footer-wa {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-footer .footer-wa:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-footer .footer-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.site-footer .footer-meta p {
+  margin: 0;
+}
+
+.site-footer .footer-meta i {
+  font-size: 1rem;
+  margin-right: 4px;
+}
+
+.site-footer .footer-meta .footer-ampersand {
+  font-size: 1rem;
+  padding-right: 0.15rem;
+}
+
+.site-footer .footer-legal a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.site-footer .footer-legal a:hover {
+  color: var(--accent);
+}
+
+html.deck-on {
+  scroll-behavior: auto;
+}
+
+/* Una sola barra, la del documento: recorre las secciones y su contenido. */
+html.deck-on:not(.tour-open) {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+html.deck-on:not(.tour-open)::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.deck-on:not(.tour-open)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.deck-on:not(.tour-open)::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+html.deck-on:not(.tour-open)::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 227, 139, 0.55);
+}
+
+html.deck-on .deck-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+html.deck-on .deck-panel {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+}
+
+/* Primero sale la sección actual y después entra la siguiente. */
+html.deck-on.deck-ready .deck-panel {
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+html.deck-on .deck-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+html.deck-on.deck-ready .deck-panel.is-active {
+  transition:
+    opacity 0.5s ease 0.18s,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.deck-on.deck-ready .deck-panel,
+  html.deck-on.deck-ready .deck-panel.is-active {
+    transition: none;
+  }
+}
+
+/* Se mantiene un único raíl visible; deck.js sincroniza su recorrido con el
+   scroll interno de cada panel. */
+html.deck-on:not(.tour-open) .deck-panel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.deck-on:not(.tour-open) .deck-panel::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html.deck-on .deck-panel::before,
+html.deck-on .deck-panel::after {
+  display: none;
+}
+
+html.deck-on .deck-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 18px) 0 18px;
+}
+
+/* Todas las secciones arrancan bajo el header: el título queda siempre en
+   la misma posición aunque el contenido sea más bajo que el viewport. */
+html.deck-on .deck-inner > * {
+  flex: 0 0 auto;
+  margin-block: 0;
+}
+
+/* #contact tiene padding propio (5rem) y gana por especificidad al reset
+   de .deck-panel; en modo deck debe quedar a cero como el resto. */
+html.deck-on #contact {
+  padding: 0;
+}
+
+html.deck-on .deck-panel .section-title {
+  margin-bottom: 1.2rem;
+}
+
+html.deck-on .deck-panel .section-title h2 {
+  font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+}
+
+html.deck-on .deck-panel .section-title p {
+  margin-top: 6px;
+}
+
+html.deck-on .deck-panel .section-title p::after {
+  margin-top: 10px;
+}
+
+/* El hero pierde su alto de viewport: ya lo pone el panel */
+html.deck-on .hero {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+
+html.deck-on #about .avatar {
+  width: 128px;
+  height: 128px;
+  padding: 6px;
+}
+
+html.deck-on #about h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  margin-top: 18px;
+}
+
+html.deck-on #about h2 {
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  margin: 14px 0;
+}
+
+html.deck-on #about p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+html.deck-on #about .socials {
+  margin-top: 22px;
+}
+
+html.deck-on #about .socials a {
+  width: 42px;
+  height: 42px;
+}
+
+html.deck-on #about .btn {
+  padding: 11px 24px;
+}
+
+/* Formulario y chat caben en una pantalla razonable */
+html.deck-on #contact .contact-form {
+  gap: 0.85rem;
+}
+
+html.deck-on #contact .contact-form textarea {
+  min-height: 78px;
+}
+
+html.deck-on #contact .privacy-check label {
+  font-size: 0.8rem;
+}
+
+html.deck-on #chat .ai-chat-log {
+  min-height: 170px;
+  max-height: 36vh;
+}
+
+/* La rueda de skills cabe en una pantalla */
+html.deck-on #skills .wheel-stage {
+  width: min(58vh, 540px);
+}
+
+html.deck-on #skills .skills-wheel {
+  gap: 12px;
+}
+
+/* El colofón es una sección más: sin barra fija */
+html.deck-on .site-footer {
+  border-top: 0;
+  padding: 0;
+}
+
+html.deck-on .site-footer .footer-meta {
+  margin-top: 40px;
+}
+
+/* --- Modo tour: las secciones se apilan para poder anotarlas todas --- */
+html.tour-open {
+  scroll-behavior: auto;
+}
+
+html.tour-open .deck-track {
+  height: 0 !important;
+}
+
+html.tour-open .deck-stage {
+  position: static;
+}
+
+html.tour-open .deck-panel {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 100vh;
+  padding: 0;
+  overflow: visible;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+html.tour-open .deck-panel::before,
+html.tour-open .deck-panel::after {
+  display: none;
+}
+
+html.tour-open .deck-inner {
+  min-height: 0;
+  padding: calc(var(--header-h) + 40px) 0 60px;
+}
+
+html.tour-open .site-footer {
+  min-height: 0;
+  padding: 44px 0;
 }

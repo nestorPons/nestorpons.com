@@ -1,19 +1,19 @@
 [
     {
         "type": "job",
-        "role": "Freelance Full Stack Developer",
+        "role": "Integración de IA en empresas",
         "company": "Proyectos Propios & Clientes",
-        "period": "2022 - Presente",
-        "description": "Desarrollo integral de aplicaciones web a medida, soluciones de IA, integración de APIs y automatización de sistemas. Desarrollo de proyectos en producción como Aibotia, Liderdisc, Palau Valencia. etc... , migraciones críticas de sistemas ERP Odoo16 a Odoo18.",
-        "tags": ["Laravel", "PHP", "Go", "OpenAI API", "REST API", "WordPress", "MySQL", "Docker"]
+        "period": "2026 - Presente",
+        "description": "Diseño e implanto sistemas de IA dentro de procesos que ya existen: nóminas y personas, facturas y contabilidad, gestión administrativa, almacén y atención al cliente. Integración de APIs, automatización y despliegue en servidores.",
+        "tags": ["Integración IA", "Python", "OpenAI API", "REST API", "Docker"]
     },
     {
-        "type": "education",
-        "role": "Detective Privado",
-        "company": "",
-        "period": "2023",
-        "description": "Curso de especialización oficial enfocado en el despliegue de modelos de IA, arquitecturas de Big Data, procesamiento de datos y automatización inteligente en entornos reales.",
-        "tags": ["IA", "Big Data", "Python", "Aprendizaje Automático"]
+        "type": "job",
+        "role": "Full Stack Developer",
+        "company": "Proyectos Propios & Clientes",
+        "period": "2022 - 2025",
+        "description": "Desarrollo integral de aplicaciones web y APIs (Go, PHP/Laravel, Python), automatización de procesos y migraciones críticas de ERP Odoo 16 a Odoo 18.",
+        "tags": ["Go", "PHP", "Laravel", "Python", "REST API", "Odoo", "Docker"]
     },
     {
         "type": "education",

@@ -1,50 +1,51 @@
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+// ANCLAS: dentro del deck las gestiona deck.js; aquí solo el caso apilado
+// (móvil o sin deck). Delegado porque el header entra por HTMX.
+document.addEventListener('click', function (event) {
+    if (event.defaultPrevented) return;
 
-    link.addEventListener('click', event => {
+    var link = event.target.closest('a[href^="#"]');
+    if (!link) return;
 
-        const target = link.getAttribute('href');
+    var target = link.getAttribute('href');
+    if (!target || target === '#') return;
 
-        // Ignorar enlaces vacíos o controlados por JS (p. ej. #btn-tour).
-        if (!target || target === '#') return;
+    var node = document.querySelector(target);
+    if (!node) return;
 
-        event.preventDefault();
+    event.preventDefault();
+    node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
-        document.querySelector(target)?.scrollIntoView({
-            behavior:'smooth'
-        });
-
+// PARTÍCULAS del hero (el canvas solo existe al cargar).
+if (typeof particlesJS === 'function' && document.getElementById('particles-container')) {
+    particlesJS('particles-container', {
+        particles: {
+            number: { value: 60 },
+            color: { value: '#ffffff' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.3 },
+            size: { value: 2.5 },
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: '#ffffff',
+                opacity: 0.2,
+                width: 1
+            },
+            move: { enable: true, speed: 1.5 }
+        },
+        interactivity: {
+            detect_on: 'canvas',
+            events: {
+                onhover: { enable: true, mode: 'grab' },
+                onclick: { enable: true, mode: 'push' }
+            }
+        }
     });
-
-});
-
-particlesJS('particles-container', {
-    particles: {
-      number: { value: 60 },
-      color: { value: '#ffffff' },
-      shape: { type: 'circle' },
-      opacity: { value: 0.3 },
-      size: { value: 2.5 },
-      line_linked: {
-        enable: true,
-        distance: 150,
-        color: '#ffffff',
-        opacity: 0.2,
-        width: 1
-      },
-      move: { enable: true, speed: 1.5 }
-    },
-    interactivity: {
-      detect_on: 'canvas',
-      events: {
-        onhover: { enable: true, mode: 'grab' },
-        onclick: { enable: true, mode: 'push' }
-      }
-    }
-});
-
+}
 
 // MENU (delegado: el header se inyecta por HTMX y no existe al cargar)
-document.addEventListener('click', (e) => {
+document.addEventListener('click', function (e) {
     if (e.target.closest('#hamburger')) {
         document.getElementById('hamburger')?.classList.toggle('open');
         document.querySelector('.menu')?.classList.toggle('open');
@@ -56,16 +57,17 @@ document.addEventListener('click', (e) => {
     }
 });
 
-window.addEventListener('scroll', function() {
+// Header compacto al scrollear (vale para el flujo normal y para el deck).
+window.addEventListener('scroll', function () {
     const menu = document.getElementById('main-menu');
-    
-    // Si el scroll vertical es mayor a 50px, añade la clase; si no, la quita
+    if (!menu) return;
+
     if (window.scrollY > 50) {
         menu.classList.add('scrolled');
     } else {
         menu.classList.remove('scrolled');
     }
-});
+}, { passive: true });
 
 // AVATAR: reejecutar el vídeo de saludo al pasar el ratón
 document.querySelector('.avatar')?.addEventListener('mouseenter', () => {

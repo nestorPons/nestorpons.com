@@ -47,6 +47,12 @@
             text: 'Una vista cronológica de mi trayectoria profesional y los proyectos más importantes. Cada proyecto tiene su propia historia.'
         },
         {
+            sel: '#integracion .offer-grid',
+            side: 'right',
+            title: 'IA en la operación diaria',
+            text: 'No vendo una herramienta: entro en el proceso real (nóminas, facturas, almacén, atención) y dejo un flujo funcionando con revisión humana y métrica antes/después.'
+        },
+        {
             sel: '#skills .skills-grid',
             side: 'top-left',
             title: 'Habilidades y tecnologías',
@@ -76,7 +82,8 @@
         items: [],
         onKey: null,
         onAfterSwap: null,
-        waitTimer: null
+        waitTimer: null,
+        scrollY: 0
     };
     var resizeTimer = null;
 
@@ -131,6 +138,21 @@
                 path.style.strokeDashoffset = '0';
             });
         });
+    }
+
+    // El tour mide el documento completo. Con el deck activo las secciones están
+    // fijas, así que mientras dura se apilan en flujo normal (html.tour-open).
+    function enterDocumentMode() {
+        state.scrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add('tour-open');
+        // Fuerza recálculo de layout antes de medir.
+        void document.body.offsetHeight;
+    }
+
+    function exitDocumentMode() {
+        document.documentElement.classList.remove('tour-open');
+        window.scrollTo(0, state.scrollY || 0);
+        document.dispatchEvent(new CustomEvent('npdeck:sync'));
     }
 
     function createChrome() {
@@ -360,6 +382,7 @@
         if (state.open) return;
         state.open = true;
 
+        enterDocumentMode();
         createChrome();
 
         // Pide ya los fragmentos HTMX perezosos y espera a que estén en el DOM
@@ -404,6 +427,8 @@
             if (el && el.parentNode) el.parentNode.removeChild(el);
         });
         state.items = [];
+
+        exitDocumentMode();
     }
 
     function onResize() {

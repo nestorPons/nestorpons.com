@@ -15,10 +15,7 @@ services:
       - SMTP_TO=${SMTP_TO}
       - TURNSTILE_SECRET=${TURNSTILE_SECRET}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - OPENAI_PROMPT_ID=${OPENAI_PROMPT_ID}
-      - OPENAI_PROMPT_VERSION=${OPENAI_PROMPT_VERSION}
-      - OPENAI_PROMPT_VARIABLES=${OPENAI_PROMPT_VARIABLES}
-      - OPENAI_LANG_VAR=${OPENAI_LANG_VAR:-idioma}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5.4-mini}
 
     volumes:
       - ./public_html:/var/www/html

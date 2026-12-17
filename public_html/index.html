@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:title" content="Néstor Pons | Full Stack Developer" />
-    <meta property="og:description" content="Portfolio de Néstor Pons, Full Stack Developer." />
+    <meta property="og:title" content="Néstor Pons | Integración de IA en empresas" />
+    <meta
+      property="og:description"
+      content="Diseño e implanto sistemas de IA dentro de los procesos de la empresa: nóminas, facturas, gestión, almacén y atención al cliente."
+    />
     <meta property="og:image" content="https://nestorpons.com/assets/images/profile.webp" />
     <meta property="og:url" content="https://nestorpons.com" />
     <meta property="og:type" content="website" />
-    <title>Néstor Pons | Full Stack Developer</title>
+    <title>Néstor Pons | Integración de IA en empresas</title>
     <script
       src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
       integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
@@ -37,315 +40,478 @@
       hx-swap="outerHTML"
     ></div>
 
-    <section class="hero" id="about">
-      <div class="container">
-        <div id="particles-container"></div>
+    <!-- El deck: una pista larga que mueve el scroll y un escenario fijo
+         que funde las secciones sin desplazarlas. Sin JS quedan apiladas. -->
+    <div class="deck" id="deck">
+      <div class="deck-track" id="deck-track" aria-hidden="true"></div>
 
-        <div class="avatar">
-          <!-- <img src="assets/images/profile.webp" alt="Profile" />-->
-          <video autoplay muted playsinline preload="metadata">
-            <source src="assets/videos/greeting.webm" type="video/webm">
-            <source src="assets/videos/greeting.mp4" type="video/mp4">
-          </video>
-        </div>
+      <div class="deck-stage" id="deck-stage">
+        <main>
+        <section class="deck-panel hero" id="about">
+          <div class="deck-inner">
+            <div class="container">
+              <div id="particles-container"></div>
 
-        <h1>Néstor Pons</h1>
+              <div class="avatar">
+                <!-- <img src="assets/images/profile.webp" alt="Profile" />-->
+                <video autoplay muted playsinline preload="metadata">
+                  <source src="assets/videos/greeting.webm" type="video/webm" />
+                  <source src="assets/videos/greeting.mp4" type="video/mp4" />
+                </video>
+              </div>
 
-        <h2>Full Stack Developer · IA · APIs · Automatización de procesos</h2>
+              <h1>Néstor Pons</h1>
 
-        <p data-i18n>
-          Creo aplicaciones con inteligencia artificial que resuelven problemas reales de las empresas.
-        </p>
-        
-        <p data-i18n>
-          Automatizo procesos, integro sistemas y desarrollo a medida con IA que sí aporta valor.
-        </p>
-        <div class="tour-cta-wrap">
-          <a
-            id="btn-tour"
-            href="#"
-            class="btn mt-1 is-loading"
-            aria-busy="true"
-            aria-disabled="true"
-          >
-            <span data-i18n>Ver secretos de la web</span>
-            <span class="tour-loading" aria-hidden="true">
-              <i class="fa-solid fa-spinner fa-spin"></i> Cargando tour…
-            </span>
-          </a>
+              <h2 data-i18n>IA para pymes: menos trabajo manual, sin cambiar tus sistemas</h2>
 
-          <div class="tour-cta" id="tour-cta" aria-hidden="true">
-            <span class="tour-cta-bubble" data-i18n>¡Haz clic aquí!</span>
-            <svg class="tour-cta-arrow" viewBox="0 0 130 50" aria-hidden="true">
-              <path class="tour-arrow" d="M124 26 C 98 20, 54 22, 14 32" />
-              <path class="tour-arrow-head" d="M36 24 L14 32 L34 42" />
-            </svg>
-          </div>
-        </div>
+              <p data-i18n>
+                Conecto tus programas y documentos para preparar facturas, clasificar correos y agilizar tareas de gestión. La IA propone; tu equipo revisa. No sustituyo tu ERP.
+              </p>
 
-        <div class="socials">
-          <a href="https://github.com/nestorpons" target="_blank"
-            ><i class="fa-brands fa-github"></i
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/n%C3%A9stor-pons-portol%C3%A9s-61381b81/"
-            target="_blank"
-            ><i class="fa-brands fa-linkedin"></i
-          ></a>
-          <a href="https://wa.me/+34660291797" target="_blank"
-            ><i class="fa-brands fa-whatsapp"></i
-          ></a>
-          <a href="assets/cv.pdf" target="_blank"
-            ><i class="fa-solid fa-file-lines"></i
-          ></a>
-        </div>
-      </div>
-    </section>
-    <section id="chat">
-      <div
-        hx-get="/api/components/chat"
-        hx-trigger="load"
-        hx-swap="innerHTML"
-      >
-        <div class="container" aria-hidden="true">
-          <div class="sk-section-title">
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-subtitle"></div>
-          </div>
-          <div class="sk-chat">
-            <div class="sk-chat-log">
-              <div class="skeleton sk-bubble"></div>
-              <div class="skeleton sk-bubble sk-bubble-right"></div>
-              <div class="skeleton sk-bubble sk-bubble-short"></div>
-            </div>
-            <div class="sk-chat-form">
-              <div class="skeleton sk-input"></div>
-              <div class="skeleton sk-send"></div>
-            </div>
-          </div>
-        </div>
-        <span class="sr-only" role="status" data-i18n>Cargando asistente…</span>
-      </div>
-    </section>
-    <section id="projects">
-      <div class="container">
-        <div class="section-title">
-          <h2 data-i18n>Proyectos destacados</h2>
-          <p data-i18n>Experiencia real en producción</p>
-        </div>
-        <div class="grid projects">
-          <div
-            class="projects-grid"
-            hx-get="/api/components/projects"
-            hx-trigger="load"
-            hx-swap="innerHTML"
-          >
-            <div class="sk-card" aria-hidden="true">
-              <div class="sk-card-head">
-                <div class="skeleton sk-logo"></div>
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-              </div>
-              <div class="skeleton sk-line sk-w-100"></div>
-              <div class="skeleton sk-line sk-w-80"></div>
-              <div class="skeleton sk-line sk-w-40"></div>
-              <div class="sk-tags">
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-              </div>
-            </div>
-            <div class="sk-card" aria-hidden="true">
-              <div class="sk-card-head">
-                <div class="skeleton sk-logo"></div>
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-              </div>
-              <div class="skeleton sk-line sk-w-100"></div>
-              <div class="skeleton sk-line sk-w-80"></div>
-              <div class="skeleton sk-line sk-w-40"></div>
-              <div class="sk-tags">
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-              </div>
-            </div>
-            <div class="sk-card" aria-hidden="true">
-              <div class="sk-card-head">
-                <div class="skeleton sk-logo"></div>
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-              </div>
-              <div class="skeleton sk-line sk-w-100"></div>
-              <div class="skeleton sk-line sk-w-80"></div>
-              <div class="skeleton sk-line sk-w-40"></div>
-              <div class="sk-tags">
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-                <div class="skeleton sk-tag"></div>
-              </div>
-            </div>
-            <span class="sr-only" role="status" data-i18n>Cargando proyectos…</span>
-          </div>
-        </div>
-      </div>
-    </section>
+              <p data-i18n>
+                Empezamos con un flujo y medimos tiempo y errores antes y después. Solo lo desplegamos si mejora el trabajo.
+              </p>
 
-    <section id="skills">
-      <div class="container">
-        <div class="section-title">
-          <h2 data-i18n>Stack y forma de trabajar</h2>
-          <p data-i18n>Cómo lo aplico, no cuánto lo sé</p>
-        </div>
-        <div
-          class="skills-grid"
-          hx-get="/api/components/skills"
-          hx-trigger="load"
-          hx-swap="innerHTML"
-        >
-          <div class="sk-wheel-wrap" aria-hidden="true">
-            <div class="sk-wheel">
-              <div class="sk-core">
-                <div class="skeleton sk-line sk-line-lg sk-w-50"></div>
-                <div class="skeleton sk-line sk-w-70"></div>
-                <div class="skeleton sk-line sk-w-70"></div>
-                <div class="skeleton sk-line sk-w-70"></div>
-                <div class="skeleton sk-line sk-w-70"></div>
+              <dl class="hero-facts">
+                <div>
+                  <dt data-i18n>Sistemas en producción</dt>
+                  <dd>2010 → hoy</dd>
+                </div>
+                <div>
+                  <dt data-i18n>Especialización</dt>
+                  <dd data-i18n>IA y Big Data</dd>
+                </div>
+                <div>
+                  <dt data-i18n>Foco</dt>
+                  <dd data-i18n>Pymes y autónomos</dd>
+                </div>
+              </dl>
+
+              <div class="tour-cta-wrap">
+                <a
+                  id="btn-tour"
+                  href="#"
+                  class="btn mt-1 is-loading"
+                  aria-busy="true"
+                  aria-disabled="true"
+                >
+                  <span data-i18n>Ver secretos de la web</span>
+                  <span class="tour-loading" aria-hidden="true">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Cargando tour…
+                  </span>
+                </a>
+
+                <div class="tour-cta" id="tour-cta" aria-hidden="true">
+                  <span class="tour-cta-bubble" data-i18n>¡Haz clic aquí!</span>
+                  <svg class="tour-cta-arrow" viewBox="0 0 130 50" aria-hidden="true">
+                    <path class="tour-arrow" d="M124 26 C 98 20, 54 22, 14 32" />
+                    <path class="tour-arrow-head" d="M36 24 L14 32 L34 42" />
+                  </svg>
+                </div>
               </div>
-            </div>
-            <div class="sk-wheel-controls">
-              <div class="sk-dots">
-                <div class="skeleton sk-dot"></div>
-                <div class="skeleton sk-dot"></div>
-                <div class="skeleton sk-dot"></div>
-                <div class="skeleton sk-dot"></div>
-                <div class="skeleton sk-dot"></div>
+
+              <div class="socials">
+                <a href="https://github.com/nestorpons" target="_blank"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <a
+                  href="https://www.linkedin.com/in/n%C3%A9stor-pons-portol%C3%A9s-61381b81/"
+                  target="_blank"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+                <a href="https://wa.me/+34660291797" target="_blank"
+                  ><i class="fa-brands fa-whatsapp"></i
+                ></a>
+                <a href="assets/cv.pdf" target="_blank"
+                  ><i class="fa-solid fa-file-lines"></i
+                ></a>
               </div>
-              <div class="skeleton sk-toggle"></div>
             </div>
           </div>
-          <span class="sr-only" role="status" data-i18n>Cargando stack…</span>
-        </div>
-      </div>
-    </section>
-    <section id="experience">
-      <div class="container">
-        <div class="section-title">
-          <h2 data-i18n>Experiencia</h2>
-          <p data-i18n>Trayectoria profesional</p>
-        </div>
+        </section>
 
-        <div
-          hx-get="/api/components/experience"
-          hx-trigger="load"
-          hx-swap="innerHTML"
-        >
-          <div class="sk-timeline" aria-hidden="true">
-            <div class="sk-timeline-item">
-              <div class="skeleton sk-timeline-node"></div>
-              <div class="sk-card">
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-                <div class="skeleton sk-line sk-w-40"></div>
-                <div class="skeleton sk-line sk-w-100"></div>
-                <div class="skeleton sk-line sk-w-80"></div>
-                <div class="sk-tags">
-                  <div class="skeleton sk-tag"></div>
-                  <div class="skeleton sk-tag"></div>
+        <section class="deck-panel" id="integracion">
+          <div class="deck-inner">
+            <div class="container">
+              <div class="section-title">
+                <h2 data-i18n>IA dentro del proceso</h2>
+                <p data-i18n>Un flujo funcionando, con revisión humana y métrica</p>
+              </div>
+
+              <div class="offer-grid">
+                <article class="offer-card span-7">
+                  <span class="offer-icon"><i class="fa-solid fa-file-invoice"></i></span>
+                  <h3 data-i18n>Facturas y contabilidad</h3>
+                  <p data-i18n>
+                    Del correo al programa. Extraigo importe, fecha, NIF y cuenta, marco lo dudoso y preparo el asiento para que alguien lo apruebe.
+                  </p>
+                  <ul class="offer-tags">
+                    <li data-i18n>Extracción</li>
+                    <li data-i18n>ERP</li>
+                    <li data-i18n>Revisión</li>
+                  </ul>
+                </article>
+
+                <article class="offer-card span-5">
+                  <span class="offer-icon"><i class="fa-solid fa-people-group"></i></span>
+                  <h3 data-i18n>Nóminas y personas</h3>
+                  <p data-i18n>
+                    Nóminas, contratos y partes de horas: validación de datos e incidencias antes de que lleguen a gestoría.
+                  </p>
+                  <ul class="offer-tags">
+                    <li data-i18n>Documentos</li>
+                    <li data-i18n>Validación</li>
+                    <li data-i18n>Avisos</li>
+                  </ul>
+                </article>
+
+                <article class="offer-card span-4">
+                  <span class="offer-icon"><i class="fa-solid fa-inbox"></i></span>
+                  <h3 data-i18n>Gestión y administración</h3>
+                  <p data-i18n>
+                    Triage del correo, presupuestos desde plantilla, seguimiento de cobros y búsqueda dentro de tus documentos.
+                  </p>
+                  <ul class="offer-tags">
+                    <li data-i18n>Email</li>
+                    <li data-i18n>Cobros</li>
+                    <li data-i18n>Búsqueda</li>
+                  </ul>
+                </article>
+
+                <article class="offer-card span-4">
+                  <span class="offer-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+                  <h3 data-i18n>Almacén y logística</h3>
+                  <p data-i18n>
+                    Albaranes, etiquetas y stock. Aviso de roturas y propuesta de reposición antes de que falte mercancía.
+                  </p>
+                  <ul class="offer-tags">
+                    <li data-i18n>Stock</li>
+                    <li data-i18n>Previsión</li>
+                    <li data-i18n>Incidencias</li>
+                  </ul>
+                </article>
+
+                <article class="offer-card span-4">
+                  <span class="offer-icon"><i class="fa-solid fa-comments"></i></span>
+                  <h3 data-i18n>Atención al cliente</h3>
+                  <p data-i18n>
+                    Asistentes por WhatsApp y web que responden con los datos reales del negocio y pasan a una persona cuando no saben.
+                  </p>
+                  <ul class="offer-tags">
+                    <li>WhatsApp</li>
+                    <li data-i18n>Web</li>
+                    <li data-i18n>Traspaso</li>
+                  </ul>
+                </article>
+              </div>
+
+              <ol class="method">
+                <li>
+                  <span class="method-step">01</span>
+                  <h3 data-i18n>Descubrimiento</h3>
+                  <p data-i18n>60 minutos con quien sufre el proceso. Salgo con tres flujos candidatos y el criterio de éxito.</p>
+                  <span class="method-time" data-i18n>1 día</span>
+                </li>
+                <li>
+                  <span class="method-step">02</span>
+                  <h3 data-i18n>Diagnóstico</h3>
+                  <p data-i18n>Mido horas, volumen, errores y datos disponibles. Informe con el ahorro estimado y el orden de ataque.</p>
+                  <span class="method-time" data-i18n>3–5 días</span>
+                </li>
+                <li>
+                  <span class="method-step">03</span>
+                  <h3 data-i18n>Piloto</h3>
+                  <p data-i18n>Un solo flujo, datos reales y revisión humana. Misma métrica antes y después de tocarlo.</p>
+                  <span class="method-time" data-i18n>2–3 semanas</span>
+                </li>
+                <li>
+                  <span class="method-step">04</span>
+                  <h3 data-i18n>Despliegue y adopción</h3>
+                  <p data-i18n>Integración, permisos, formación y manual de una página. Después, informe mensual.</p>
+                  <span class="method-time" data-i18n>2–4 semanas</span>
+                </li>
+              </ol>
+
+              <p class="offer-note" data-i18n>
+                Un flujo, un responsable, una métrica. Si el proceso no tiene dueño, no empiezo.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="projects">
+          <div class="deck-inner">
+            <div class="container">
+              <div class="section-title">
+                <h2 data-i18n>Casos en producción</h2>
+                <p data-i18n>Sistemas que están funcionando hoy</p>
+              </div>
+              <div class="grid projects">
+                <div
+                  class="projects-grid"
+                  hx-get="/api/components/projects"
+                  hx-trigger="load"
+                  hx-swap="innerHTML"
+                >
+                  <div class="sk-card" aria-hidden="true">
+                    <div class="sk-card-head">
+                      <div class="skeleton sk-logo"></div>
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                    </div>
+                    <div class="skeleton sk-line sk-w-100"></div>
+                    <div class="skeleton sk-line sk-w-80"></div>
+                    <div class="skeleton sk-line sk-w-40"></div>
+                    <div class="sk-tags">
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                    </div>
+                  </div>
+                  <div class="sk-card" aria-hidden="true">
+                    <div class="sk-card-head">
+                      <div class="skeleton sk-logo"></div>
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                    </div>
+                    <div class="skeleton sk-line sk-w-100"></div>
+                    <div class="skeleton sk-line sk-w-80"></div>
+                    <div class="skeleton sk-line sk-w-40"></div>
+                    <div class="sk-tags">
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                    </div>
+                  </div>
+                  <div class="sk-card" aria-hidden="true">
+                    <div class="sk-card-head">
+                      <div class="skeleton sk-logo"></div>
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                    </div>
+                    <div class="skeleton sk-line sk-w-100"></div>
+                    <div class="skeleton sk-line sk-w-80"></div>
+                    <div class="skeleton sk-line sk-w-40"></div>
+                    <div class="sk-tags">
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                      <div class="skeleton sk-tag"></div>
+                    </div>
+                  </div>
+                  <span class="sr-only" role="status" data-i18n>Cargando proyectos…</span>
                 </div>
               </div>
             </div>
-            <div class="sk-timeline-item">
-              <div class="skeleton sk-timeline-node"></div>
-              <div class="sk-card">
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-                <div class="skeleton sk-line sk-w-40"></div>
-                <div class="skeleton sk-line sk-w-100"></div>
-                <div class="skeleton sk-line sk-w-80"></div>
-                <div class="sk-tags">
-                  <div class="skeleton sk-tag"></div>
-                  <div class="skeleton sk-tag"></div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="experience">
+          <div class="deck-inner">
+            <div class="container">
+              <div class="section-title">
+                <h2 data-i18n>Trayectoria</h2>
+                <p data-i18n>De administrar sistemas a implantar IA</p>
+              </div>
+
+              <div
+                hx-get="/api/components/experience"
+                hx-trigger="load"
+                hx-swap="innerHTML"
+              >
+                <div class="sk-timeline" aria-hidden="true">
+                  <div class="sk-timeline-item">
+                    <div class="skeleton sk-timeline-node"></div>
+                    <div class="sk-card">
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                      <div class="skeleton sk-line sk-w-40"></div>
+                      <div class="skeleton sk-line sk-w-100"></div>
+                      <div class="skeleton sk-line sk-w-80"></div>
+                      <div class="sk-tags">
+                        <div class="skeleton sk-tag"></div>
+                        <div class="skeleton sk-tag"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sk-timeline-item">
+                    <div class="skeleton sk-timeline-node"></div>
+                    <div class="sk-card">
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                      <div class="skeleton sk-line sk-w-40"></div>
+                      <div class="skeleton sk-line sk-w-100"></div>
+                      <div class="skeleton sk-line sk-w-80"></div>
+                      <div class="sk-tags">
+                        <div class="skeleton sk-tag"></div>
+                        <div class="skeleton sk-tag"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sk-timeline-item">
+                    <div class="skeleton sk-timeline-node"></div>
+                    <div class="sk-card">
+                      <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
+                      <div class="skeleton sk-line sk-w-40"></div>
+                      <div class="skeleton sk-line sk-w-100"></div>
+                      <div class="skeleton sk-line sk-w-80"></div>
+                      <div class="sk-tags">
+                        <div class="skeleton sk-tag"></div>
+                        <div class="skeleton sk-tag"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+                <span class="sr-only" role="status" data-i18n>Cargando trayectoria…</span>
               </div>
             </div>
-            <div class="sk-timeline-item">
-              <div class="skeleton sk-timeline-node"></div>
-              <div class="sk-card">
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-                <div class="skeleton sk-line sk-w-40"></div>
-                <div class="skeleton sk-line sk-w-100"></div>
-                <div class="skeleton sk-line sk-w-80"></div>
-                <div class="sk-tags">
-                  <div class="skeleton sk-tag"></div>
-                  <div class="skeleton sk-tag"></div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="skills">
+          <div class="deck-inner">
+            <div class="container">
+              <div class="section-title">
+                <h2 data-i18n>Con qué lo construyo</h2>
+                <p data-i18n>La herramienta cambia; el criterio no</p>
+              </div>
+              <div
+                class="skills-grid"
+                hx-get="/api/components/skills"
+                hx-trigger="load"
+                hx-swap="innerHTML"
+              >
+                <div class="sk-wheel-wrap" aria-hidden="true">
+                  <div class="sk-wheel">
+                    <div class="sk-core">
+                      <div class="skeleton sk-line sk-line-lg sk-w-50"></div>
+                      <div class="skeleton sk-line sk-w-70"></div>
+                      <div class="skeleton sk-line sk-w-70"></div>
+                      <div class="skeleton sk-line sk-w-70"></div>
+                      <div class="skeleton sk-line sk-w-70"></div>
+                    </div>
+                  </div>
+                  <div class="sk-wheel-controls">
+                    <div class="sk-dots">
+                      <div class="skeleton sk-dot"></div>
+                      <div class="skeleton sk-dot"></div>
+                      <div class="skeleton sk-dot"></div>
+                      <div class="skeleton sk-dot"></div>
+                      <div class="skeleton sk-dot"></div>
+                    </div>
+                    <div class="skeleton sk-toggle"></div>
+                  </div>
                 </div>
+                <span class="sr-only" role="status" data-i18n>Cargando stack…</span>
               </div>
             </div>
-            <div class="sk-timeline-item">
-              <div class="skeleton sk-timeline-node"></div>
-              <div class="sk-card">
-                <div class="skeleton sk-line sk-line-lg sk-w-60"></div>
-                <div class="skeleton sk-line sk-w-40"></div>
-                <div class="skeleton sk-line sk-w-100"></div>
-                <div class="skeleton sk-line sk-w-80"></div>
-                <div class="sk-tags">
-                  <div class="skeleton sk-tag"></div>
-                  <div class="skeleton sk-tag"></div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="chat">
+          <div class="deck-inner">
+            <div
+              hx-get="/api/components/chat"
+              hx-trigger="load"
+              hx-swap="innerHTML"
+            >
+              <div class="container" aria-hidden="true">
+                <div class="sk-section-title">
+                  <div class="skeleton sk-title"></div>
+                  <div class="skeleton sk-subtitle"></div>
+                </div>
+                <div class="sk-chat">
+                  <div class="sk-chat-log">
+                    <div class="skeleton sk-bubble"></div>
+                    <div class="skeleton sk-bubble sk-bubble-right"></div>
+                    <div class="skeleton sk-bubble sk-bubble-short"></div>
+                  </div>
+                  <div class="sk-chat-form">
+                    <div class="skeleton sk-input"></div>
+                    <div class="skeleton sk-send"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="sr-only" role="status" data-i18n>Cargando asistente…</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="deck-panel" id="contact">
+          <div class="deck-inner">
+            <div
+              hx-get="/api/components/contact"
+              hx-trigger="load"
+              hx-swap="innerHTML"
+            >
+              <div class="container" aria-hidden="true">
+                <div class="sk-section-title">
+                  <div class="skeleton sk-title"></div>
+                  <div class="skeleton sk-subtitle"></div>
+                </div>
+                <div class="sk-form">
+                  <div class="sk-field">
+                    <div class="skeleton sk-label"></div>
+                    <div class="skeleton sk-input"></div>
+                  </div>
+                  <div class="sk-field">
+                    <div class="skeleton sk-label"></div>
+                    <div class="skeleton sk-input"></div>
+                  </div>
+                  <div class="sk-field">
+                    <div class="skeleton sk-label"></div>
+                    <div class="skeleton sk-input sk-textarea"></div>
+                  </div>
+                  <div class="skeleton sk-check"></div>
+                  <div class="skeleton sk-btn"></div>
+                </div>
+              </div>
+              <span class="sr-only" role="status" data-i18n>Cargando formulario…</span>
+            </div>
+          </div>
+        </section>
+
+        </main>
+
+        <footer class="deck-panel site-footer" id="footer">
+          <div class="deck-inner">
+            <div class="container">
+              <div class="footer-panel">
+                <p class="footer-kicker" data-i18n>Disponible para nuevos proyectos</p>
+                <h2 class="footer-title">Néstor Pons</h2>
+                <p class="footer-lead" data-i18n>
+                  Integración de IA en empresas · Sistemas y flujos de trabajo. Diagnóstico, piloto y despliegue con revisión humana.
+                </p>
+
+                <div class="footer-actions">
+                  <a class="btn" href="#contact" data-i18n>Cuéntame tu proceso</a>
+                  <a
+                    class="footer-wa"
+                    href="https://wa.me/+34660291797"
+                    target="_blank"
+                    rel="noopener"
+                    data-i18n
+                    >o escríbeme por WhatsApp</a
+                  >
+                </div>
+
+                <div class="footer-meta">
+                  <p class="footer-tech">
+                    <span data-i18n>Páginas web con </span>
+                    <i class="fa-htmx"></i>
+                    <span class="footer-ampersand"> &amp; </span>
+                    <i class="fa-brands fa-golang"></i>
+                  </p>
+                  <p class="footer-legal">
+                    <a href="/privacidad.html" data-i18n>Política de privacidad</a> ·
+                    <a href="/condiciones.html" data-i18n>Términos y condiciones</a>
+                  </p>
+                  <p class="footer-copy">
+                    © 2026 Néstor Pons · <span data-i18n>Integración de IA en empresas</span>
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-          <span class="sr-only" role="status" data-i18n>Cargando trayectoria…</span>
-        </div>
+        </footer>
       </div>
-    </section>
+    </div>
 
-    <section id="contact">
-      <div
-        hx-get="/api/components/contact"
-        hx-trigger="load"
-        hx-swap="innerHTML"
-      >
-        <div class="container" aria-hidden="true">
-          <div class="sk-section-title">
-            <div class="skeleton sk-title"></div>
-            <div class="skeleton sk-subtitle"></div>
-          </div>
-          <div class="sk-form">
-            <div class="sk-field">
-              <div class="skeleton sk-label"></div>
-              <div class="skeleton sk-input"></div>
-            </div>
-            <div class="sk-field">
-              <div class="skeleton sk-label"></div>
-              <div class="skeleton sk-input"></div>
-            </div>
-            <div class="sk-field">
-              <div class="skeleton sk-label"></div>
-              <div class="skeleton sk-input sk-textarea"></div>
-            </div>
-            <div class="skeleton sk-check"></div>
-            <div class="skeleton sk-btn"></div>
-          </div>
-        </div>
-        <span class="sr-only" role="status" data-i18n>Cargando formulario…</span>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container">
-        <p class="footer-tech">
-          <span style="padding-right: 0.5rem;" data-i18n>Nueva generación de páginas web con </span>
-            <i class="fa-htmx"></i> 
-            <span class="footer-ampersand"> & </span> 
-            <i class="fa-brands fa-golang"></i>
-        </p>
-        <p class="footer-legal">
-          <a href="/privacidad.html" data-i18n>Política de privacidad</a> ·
-          <a href="/condiciones.html" data-i18n>Términos y condiciones</a>
-        </p>
-        <p>
-          © 2026 Néstor Pons · Full Stack Developer.
-        </p>
-      </div>
-    </footer>
-
+    <script src="assets/js/deck.js"></script>
     <script src="assets/js/main.js"></script>
     <!-- Script de la Translation API (servido por el componente header) -->
     <script src="/api/components/header/translator.js"></script>

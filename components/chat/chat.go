@@ -21,38 +21,21 @@ import (
 //go:embed chat.html
 var chatHTML string
 
+//go:embed prompt.md
+var promptMD string
+
 // Config desde entorno. La API key nunca sale al frontend:
 // el navegador habla con este handler y es el backend quien llama a OpenAI.
 func apiKey() string { return os.Getenv("OPENAI_API_KEY") }
-func promptID() string {
-	return firstNonEmpty(os.Getenv("OPENAI_PROMPT_ID"), "pmpt_6aa92a8690c881959522b0836077156d0e8ed2595823acc7")
-}
-func promptVersion() string { return strings.TrimSpace(os.Getenv("OPENAI_PROMPT_VERSION")) }
 
-// Variables del prompt almacenado (p. ej. {"pregunta":"..."} si la plantilla
-// usa {{variables}}). El playground las rellena desde su UI; por API hay que
-// enviarlas explícitamente o la API rechaza la petición si falta alguna.
-// Formato: OPENAI_PROMPT_VARIABLES='{"nombre":"valor"}'
-func promptVariables() map[string]any {
-	raw := strings.TrimSpace(os.Getenv("OPENAI_PROMPT_VARIABLES"))
-	if raw == "" {
-		return nil
+// Los prompts guardados (parámetro "prompt") ya no existen en la API de OpenAI:
+// el texto vive en prompt.md y se envía como "instructions". El modelo se fija
+// aquí porque antes lo aportaba el prompt almacenado.
+func model() string {
+	if m := strings.TrimSpace(os.Getenv("OPENAI_MODEL")); m != "" {
+		return m
 	}
-	var vars map[string]any
-	if err := json.Unmarshal([]byte(raw), &vars); err != nil {
-		log.Printf("chat: OPENAI_PROMPT_VARIABLES inválido, se ignora: %v", err)
-		return nil
-	}
-	return vars
-}
-
-func firstNonEmpty(vals ...string) string {
-	for _, v := range vals {
-		if strings.TrimSpace(v) != "" {
-			return v
-		}
-	}
-	return ""
+	return "gpt-5.4-mini"
 }
 
 const (
@@ -124,20 +107,13 @@ func StatusHandler(w http.ResponseWriter, r *http.Request) {
 	lang := normalizeLang(r.URL.Query().Get("lang"))
 	example := newResponsesRequest(sample, "", lang, false)
 
-	version := promptVersion()
-	versionNote := "fija"
-	if version == "" {
-		versionNote = "omitida -> la API usa la default del dashboard"
-	}
-
 	writeJSON(w, http.StatusOK, map[string]any{
-		"api_key_set":         apiKey() != "",
-		"prompt_id":           promptID(),
-		"prompt_version":      version,
-		"prompt_version_note": versionNote,
-		"lang_var":            langVarName(),
-		"lang":                lang,
-		"example_request":     example,
+		"api_key_set":        apiKey() != "",
+		"model":              model(),
+		"lang":               lang,
+		"prompt_file":        "components/chat/prompt.md",
+		"instructions_runes": len([]rune(example.Instructions)),
+		"example_request":    example,
 	})
 }
 
@@ -299,10 +275,8 @@ func normalizeLang(raw string) string {
 	return "es"
 }
 
-// Nombre de la variable de la plantilla que recibe el idioma.
-// Vacío = no inyectar (por si el prompt no define {{idioma}}).
-func langVarName() string { return strings.TrimSpace(os.Getenv("OPENAI_LANG_VAR")) }
-
+// langDisplayName traduce el idioma del selector web al nombre que se usa en
+// las instrucciones.
 func langDisplayName(code string) string {
 	if code == "en" {
 		return "inglés"
@@ -314,28 +288,24 @@ func currentDateTime() string {
 	return time.Now().Format("02/01/2006 15:04")
 }
 
-// buildPromptVars combina las variables fijas (OPENAI_PROMPT_VARIABLES) con el
-// idioma de la petición. El idioma de la petición tiene prioridad.
-func buildPromptVars(base map[string]any, lang string) map[string]any {
-	vars := map[string]any{}
-	for k, v := range base {
-		vars[k] = v
-	}
-	// Estas variables son requeridas por el prompt publicado actualmente.
-	// También se envía "lang" aunque OPENAI_LANG_VAR apunte a un nombre
-	// histórico distinto, para que el prompt no falle por configuración antigua.
-	vars["lang"] = langDisplayName(normalizeLang(lang))
-	vars["datetime"] = currentDateTime()
-	if name := langVarName(); name != "" {
-		vars[name] = langDisplayName(normalizeLang(lang))
-	}
-	return vars
+// buildInstructions compone las instrucciones que se envían a la API:
+// el texto de prompt.md (rol, datos y contacto) más un bloque corto con el
+// idioma y la fecha de la conversación.
+func buildInstructions(lang string) string {
+	lang = normalizeLang(lang)
+	return strings.Join([]string{
+		strings.TrimSpace(promptMD),
+		"",
+		"# Contexto de esta conversación",
+		"",
+		"- Fecha y hora (Europe/Madrid): " + currentDateTime(),
+		"- Responde en este idioma: " + langDisplayName(lang) + ".",
+	}, "\n")
 }
 
-// ── OpenAI Responses API (equivalente Go del snippet JS del usuario) ──
+// ── OpenAI Responses API ───────────────────────────────────────────────
 
 type responsesRequest struct {
-	Prompt       map[string]any  `json:"prompt,omitempty"`
 	Instructions string          `json:"instructions,omitempty"`
 	Input        []any           `json:"input"`
 	PrevID       string          `json:"previous_response_id,omitempty"`
@@ -418,34 +388,18 @@ func parseContactDraft(raw string) (contactDraft, error) {
 }
 
 func newResponsesRequest(msg, prevID, lang string, stream bool) responsesRequest {
-	// Sin versión -> la API usa la versión marcada como "default" en el dashboard.
-	// No existe el valor literal "default": hay que omitir el campo.
-	prompt := map[string]any{"id": promptID()}
-	if v := promptVersion(); v != "" {
-		prompt["version"] = v
-	}
-	if vars := buildPromptVars(promptVariables(), lang); vars != nil {
-		prompt["variables"] = vars
-	}
 	return responsesRequest{
-		Prompt:       prompt,
-		Instructions: contactInstructions(),
+		Instructions: buildInstructions(lang),
 		Input:        []any{inputItem{Role: "user", Content: msg}},
 		PrevID:       prevID,
+		Model:        model(),
 		Reason:       reasoningConfig{Mode: "standard", Summary: "auto"},
 		Store:        true,
 		Stream:       stream,
-		Include: []string{
-			"reasoning.encrypted_content",
-			"web_search_call.action.sources",
-		},
-		Tools:      []functionTool{contactDraftTool()},
-		ToolChoice: "auto",
+		Include:      []string{"reasoning.encrypted_content"},
+		Tools:        []functionTool{contactDraftTool()},
+		ToolChoice:   "auto",
 	}
-}
-
-func contactInstructions() string {
-	return "Responde en el idioma del usuario. Si quiere contactar, recopila nombre, correo y mensaje; pregunta solo por los datos que falten. Cuando los tres estén presentes y sean válidos, llama a prepare_contact_draft. La herramienta solo prepara el formulario: nunca afirmes que el mensaje se envió. Indica que debe revisar los datos, aceptar la política con la casilla, completar Turnstile manualmente y pulsar Enviar. No marques ni envíes el formulario."
 }
 
 func openAIClient() *http.Client {
@@ -547,14 +501,15 @@ func contactToolOutput(raw string) (string, *contactDraft) {
 }
 
 func newToolOutputRequest(previousID, callID, output, model string, stream bool) responsesRequest {
+	// Sin instructions: la respuesta anterior ya arrastra el contexto vía
+	// previous_response_id; solo se devuelve el resultado de la herramienta.
 	return responsesRequest{
-		Instructions: contactInstructions(),
-		Input:        []any{functionCallOutput{Type: "function_call_output", CallID: callID, Output: output}},
-		PrevID:       previousID,
-		Model:        model,
-		Reason:       reasoningConfig{Mode: "standard", Summary: "auto"},
-		Store:        true,
-		Stream:       stream,
+		Input:  []any{functionCallOutput{Type: "function_call_output", CallID: callID, Output: output}},
+		PrevID: previousID,
+		Model:  model,
+		Reason: reasoningConfig{Mode: "standard", Summary: "auto"},
+		Store:  true,
+		Stream: stream,
 	}
 }
 
