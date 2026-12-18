@@ -158,3 +158,36 @@ func TestHandlerRoutes(t *testing.T) {
 		}
 	}
 }
+
+func TestBlogKeepsSiteNavigation(t *testing.T) {
+	old := baseDir
+	baseDir = "."
+	defer func() { baseDir = old }()
+
+	req := httptest.NewRequest(http.MethodGet, "/blog/", nil)
+	rec := httptest.NewRecorder()
+	Handler(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d", rec.Code)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{
+		`<div class="logo">Néstor<span>Pons</span>.com</div>`,
+		`href="/#about"`,
+		`href="/#integracion"`,
+		`href="/#projects"`,
+		`href="/#experience"`,
+		`href="/blog/"`,
+		`href="/#skills"`,
+		`href="/#chat"`,
+		`href="/#contact"`,
+		"Tecnologías",
+		"Asistente",
+		`id="lang-switch"`,
+		"/api/components/header/translator.js",
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("la navegación del blog no contiene %q", want)
+		}
+	}
+}

@@ -87,7 +87,8 @@ Texto en Markdown: ## secciones, listas, **negrita**, `código`, citas y bloques
 
 - Traefik: host `nestorpons.com`, entrypoints `web,websecure`, `certresolver=myresolver`.
 - Volúmenes: `./public_html:/var/www/html` y `./components:/app/components`.
-- El workflow de deploy excluye `*.md` salvo `components/blog/posts/` (las entradas del blog sí se suben).
+- Deploy manual directo por rsync al VPS (`/root/projects/nestorgo.com`) excluyendo `.git/`, `.env*`, `docker-compose.yml`, `*.md` salvo `components/blog/posts/`; después `docker compose up -d --build` en el servidor.
+- Sin GitHub Actions en el repositorio.
 
 ## Seguridad
 
