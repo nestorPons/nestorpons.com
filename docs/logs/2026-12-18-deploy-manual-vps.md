@@ -10,4 +10,9 @@
 
 - Subida directa por rsync a `vps-hostinger:/root/projects/nestorgo.com` (excluye `.git/`, `.env*`, `docker-compose.yml`, `*.md` salvo `components/blog/posts/`).
 - Servidor: `docker compose up -d --build` en `/root/projects/nestorgo.com`.
-- Commit y push a `main`.
+- Commit `982795a` subido a `main`.
+
+## Verificación
+
+- `https://nestorpons.com/blog/` 200 y con los 8 enlaces de navegación, logo y `#lang-switch`.
+- Home, entrada del blog y `/blog/feed` responden 200.
